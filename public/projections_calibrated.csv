@@ -1,0 +1,760 @@
+Player,Team,Position,AdjPoints,name_key
+,nan,QB,,
+Josh Allen,BUF,QB,956.8819788338047,josh allen
+Lamar Jackson,BAL,QB,960.597432416712,lamar jackson
+Jalen Hurts,PHI,QB,878.4405391360038,jalen hurts
+Jayden Daniels,WAS,QB,919.4356390214954,jayden daniels
+Joe Burrow,CIN,QB,1116.8616918925259,joe burrow
+Patrick Mahomes II,KC,QB,958.7087215804443,patrick mahomes
+Baker Mayfield,TB,QB,945.6699174215347,baker mayfield
+Kyler Murray,ARI,QB,860.704664355431,kyler murray
+Brock Purdy,SF,QB,934.9983170295098,brock purdy
+Bo Nix,DEN,QB,841.0973814566943,bo nix
+Justin Fields,NYJ,QB,795.9705879307581,justin fields
+J.J. McCarthy,MIN,QB,882.608724112689,j j mccarthy
+Justin Herbert,LAC,QB,835.419397911336,justin herbert
+Dak Prescott,DAL,QB,899.7556637475769,dak prescott
+Jared Goff,DET,QB,914.7470157722689,jared goff
+Caleb Williams,CHI,QB,802.4222011748594,caleb williams
+C.J. Stroud,HOU,QB,855.2720678167592,c j stroud
+Jordan Love,GB,QB,812.5354660212626,jordan love
+Drake Maye,NE,QB,765.5857886376245,drake maye
+Trevor Lawrence,JAC,QB,811.2737646682554,trevor lawrence
+Matthew Stafford,LAR,QB,848.2564315260454,matthew stafford
+Michael Penix Jr.,ATL,QB,786.36418315956,michael penix
+Tua Tagovailoa,MIA,QB,844.5242851952008,tua tagovailoa
+Bryce Young,CAR,QB,745.286145059989,bryce young
+Geno Smith,LV,QB,788.8603365801512,geno smith
+Sam Darnold,SEA,QB,770.737263874258,sam darnold
+Cam Ward,TEN,QB,734.4430026172712,cam ward
+Aaron Rodgers,PIT,QB,725.9827282140149,aaron rodgers
+Anthony Richardson Sr.,IND,QB,521.9879024510112,anthony richardson
+Russell Wilson,NYG,QB,587.5215974653815,russell wilson
+Tyler Shough,NO,QB,554.5572271669511,tyler shough
+Joe Flacco,CLE,QB,444.05421401460154,joe flacco
+Daniel Jones,IND,QB,294.75191543916395,daniel jones
+Spencer Rattler,NO,QB,200.81177982130242,spencer rattler
+Jaxson Dart,NYG,QB,126.44541034953905,jaxson dart
+Dillon Gabriel,CLE,QB,99.73991158856795,dillon gabriel
+Shedeur Sanders,CLE,QB,69.46384522773911,shedeur sanders
+Kenny Pickett,CLE,QB,42.08357778538466,kenny pickett
+Jalen Milroe,SEA,QB,-16.102244594412518,jalen milroe
+Mason Rudolph,PIT,QB,-19.023974489552167,mason rudolph
+Jameis Winston,NYG,QB,-8.002973914375016,jameis winston
+Malik Willis,GB,QB,-18.36793190289401,malik willis
+Marcus Mariota,WAS,QB,-24.1709524895905,marcus mariota
+Jimmy Garoppolo,LAR,QB,-24.04730982680016,jimmy garoppolo
+Mac Jones,SF,QB,-22.236714402372606,mac jones
+Joshua Dobbs,NE,QB,-24.722878931613014,joshua dobbs
+Tyrod Taylor,NYJ,QB,-24.167603100699033,tyrod taylor
+Zach Wilson,MIA,QB,-26.981471901423667,zach wilson
+Jake Browning,CIN,QB,-29.811875131264383,jake browning
+Aidan O'Connell,LV,QB,-24.559117588563392,aidan o connell
+Sam Howell,MIN,QB,-31.723708215955885,sam howell
+Jacoby Brissett,ARI,QB,-29.098074154476098,jacoby brissett
+Gardner Minshew II,KC,QB,-27.624237317226,gardner minshew
+Joe Milton III,DAL,QB,-33.458669914763924,joe milton
+Hendon Hooker,DET,QB,-34.42919932834566,hendon hooker
+Mitchell Trubisky,BUF,QB,-35.896727382937875,mitchell trubisky
+Nick Mullens,JAC,QB,-34.78177867495859,nick mullens
+Jarrett Stidham,DEN,QB,-35.81394506161945,jarrett stidham
+Cooper Rush,BAL,QB,-34.88020990213804,cooper rush
+Davis Mills,HOU,QB,-36.786174780201776,davis mills
+Tanner McKee,PHI,QB,-37.61846875964464,tanner mckee
+Drew Lock,SEA,QB,-36.662817331923925,drew lock
+Andy Dalton,CAR,QB,-37.32590533392563,andy dalton
+Tyson Bagent,CHI,QB,-38.93880156038301,tyson bagent
+Brandon Allen,TEN,QB,-38.40752197211282,brandon allen
+Quinn Ewers,MIA,QB,-40.39672014792964,quinn ewers
+Kirk Cousins,ATL,QB,-37.74197432584613,kirk cousins
+Kyle Trask,TB,QB,-39.192554773370205,kyle trask
+Trey Lance,LAC,QB,-41.979563641926674,trey lance
+Deshaun Watson,CLE,QB,-43.2137336313197,deshaun watson
+Case Keenum,CHI,QB,-44.57957671164048,case keenum
+Jake Haener,NO,QB,-48.718133938975186,jake haener
+Josh Johnson,WAS,QB,-49.81816749011808,josh johnson
+Cam Miller,LV,QB,-50.33356721404443,cam miller
+Graham Mertz,HOU,QB,-50.61997115536027,graham mertz
+Kyle McCord,PHI,QB,-51.7147697302891,kyle mccord
+Will Howard,PIT,QB,-51.15450693218838,will howard
+Riley Leonard,IND,QB,-52.65656216973914,riley leonard
+Clayton Tune,ARI,QB,-55.07451824999663,clayton tune
+Taylor Heinicke,LAC,QB,-57.04838442859781,taylor heinicke
+Tyler Huntley,CLE,QB,-56.56996420704058,tyler huntley
+Kyle Allen,DET,QB,-65.43403074666824,kyle allen
+Mike White,BUF,QB,-65.43403074666824,mike white
+Trevor Siemian,TEN,QB,-65.43403074666824,trevor siemian
+Brett Rypien,MIN,QB,-65.43403074666824,brett rypien
+Easton Stick,ATL,QB,-65.43403074666824,easton stick
+Logan Woodside,PIT,QB,-65.43403074666824,logan woodside
+Teddy Bridgewater,TB,QB,-65.43403074666824,teddy bridgewater
+John Wolford,JAC,QB,-65.43403074666824,john wolford
+Sam Ehlinger,DEN,QB,-65.43403074666824,sam ehlinger
+Desmond Ridder,CIN,QB,-65.43403074666824,desmond ridder
+Bailey Zappe,KC,QB,-65.43403074666824,bailey zappe
+Skylar Thompson,PIT,QB,-65.43403074666824,skylar thompson
+Chris Oladokun,KC,QB,-65.43403074666824,chris oladokun
+Shane Buechele,BUF,QB,-65.43403074666824,shane buechele
+Stetson Bennett IV,LAR,QB,-65.43403074666824,stetson bennett
+Sean Clifford,GB,QB,-65.43403074666824,sean clifford
+Dorian Thompson-Robinson,PHI,QB,-65.43403074666824,dorian thompson robinson
+Tommy DeVito,NYG,QB,-65.43403074666824,tommy devito
+Devin Leary,BAL,QB,-65.43403074666824,devin leary
+Kurtis Rourke,SF,QB,-65.43403074666824,kurtis rourke
+Ben DiNucci,ATL,QB,-65.43403074666824,ben dinucci
+Michael Pratt,TB,QB,-65.43403074666824,michael pratt
+,nan,RB,,
+Saquon Barkley,PHI,RB,681.545875767123,saquon barkley
+Bijan Robinson,ATL,RB,607.7310125340172,bijan robinson
+Jahmyr Gibbs,DET,RB,526.9498945462028,jahmyr gibbs
+Derrick Henry,BAL,RB,562.8338000317655,derrick henry
+Christian McCaffrey,SF,RB,488.2122860830571,christian mccaffrey
+Josh Jacobs,GB,RB,465.4038892213424,josh jacobs
+De'Von Achane,MIA,RB,465.11300599390603,de von achane
+Jonathan Taylor,IND,RB,487.55043845490775,jonathan taylor
+Ashton Jeanty,LV,RB,464.31451874897937,ashton jeanty
+Kyren Williams,LAR,RB,477.5689907384696,kyren williams
+Bucky Irving,TB,RB,457.0070920779826,bucky irving
+Chase Brown,CIN,RB,450.3452284733813,chase brown
+James Cook,BUF,RB,409.3349539105657,james cook
+James Conner,ARI,RB,413.2564153018608,james conner
+Kenneth Walker III,SEA,RB,414.83574058447186,kenneth walker
+Breece Hall,NYJ,RB,431.2524164399582,breece hall
+Omarion Hampton,LAC,RB,402.7907105049293,omarion hampton
+Alvin Kamara,NO,RB,416.5782081080948,alvin kamara
+Chuba Hubbard,CAR,RB,379.17329156360904,chuba hubbard
+D'Andre Swift,CHI,RB,386.32754651393407,d andre swift
+David Montgomery,DET,RB,325.01376344927303,david montgomery
+TreVeyon Henderson,NE,RB,359.5174746358011,treveyon henderson
+Aaron Jones Sr.,MIN,RB,361.3858834839826,aaron jones
+Tony Pollard,TEN,RB,371.94548416045245,tony pollard
+Joe Mixon,HOU,RB,305.38468090812586,joe mixon
+Isiah Pacheco,KC,RB,305.12351386633765,isiah pacheco
+Kaleb Johnson,PIT,RB,287.39583161285327,kaleb johnson
+RJ Harvey,DEN,RB,316.73274840074953,rj harvey
+Tyrone Tracy Jr.,NYG,RB,294.11320719567277,tyrone tracy
+Brian Robinson Jr.,WAS,RB,299.907925473015,brian robinson
+Jaylen Warren,PIT,RB,299.36116539111083,jaylen warren
+J.K. Dobbins,DEN,RB,243.9176490688123,j k dobbins
+Javonte Williams,DAL,RB,246.88747289188836,javonte williams
+Jordan Mason,MIN,RB,257.04965551698547,jordan mason
+Quinshon Judkins,CLE,RB,239.86985522668903,quinshon judkins
+Rhamondre Stevenson,NE,RB,226.52378152824753,rhamondre stevenson
+Travis Etienne Jr.,JAC,RB,224.30825006645102,travis etienne
+Austin Ekeler,WAS,RB,250.47166379647467,austin ekeler
+Zach Charbonnet,SEA,RB,198.73316991516822,zach charbonnet
+Najee Harris,LAC,RB,181.9754568778987,najee harris
+Rachaad White,TB,RB,240.5799324076639,rachaad white
+Tyjae Spears,TEN,RB,247.48427667359292,tyjae spears
+Cam Skattebo,NYG,RB,174.53174696734084,cam skattebo
+Tank Bigsby,JAC,RB,177.83071962403778,tank bigsby
+Trey Benson,ARI,RB,162.86164518138486,trey benson
+Jerome Ford,CLE,RB,164.90921701405307,jerome ford
+Jaylen Wright,MIA,RB,157.54611783902635,jaylen wright
+Ray Davis,BUF,RB,199.26037312015995,ray davis
+Tyler Allgeier,ATL,RB,142.16958040305582,tyler allgeier
+Nick Chubb,HOU,RB,122.22822329775543,nick chubb
+Jaydon Blue,DAL,RB,197.09765962941822,jaydon blue
+Isaac Guerendo,SF,RB,187.65030009479193,isaac guerendo
+Rico Dowdle,CAR,RB,187.89787266648176,rico dowdle
+Dylan Sampson,CLE,RB,178.16356276791225,dylan sampson
+Roschon Johnson,CHI,RB,131.63343236753045,roschon johnson
+Braelon Allen,NYJ,RB,154.08592777640249,braelon allen
+Bhayshul Tuten,JAC,RB,154.36573481012033,bhayshul tuten
+MarShawn Lloyd,GB,RB,137.54972160643518,marshawn lloyd
+Kareem Hunt,KC,RB,118.34025462260529,kareem hunt
+Miles Sanders,DAL,RB,135.98138881593619,miles sanders
+Kendre Miller,NO,RB,118.96614946491388,kendre miller
+Raheem Mostert,LV,RB,101.06677373996408,raheem mostert
+Blake Corum,LAR,RB,112.55651632097832,blake corum
+Woody Marks,HOU,RB,95.74224346020836,woody marks
+Justice Hill,BAL,RB,75.47722175330952,justice hill
+Jacory Croskey-Merritt,WAS,RB,87.51690354996568,jacory croskey merritt
+Keaton Mitchell,BAL,RB,95.56403212550146,keaton mitchell
+Samaje Perine,CIN,RB,70.80636791149793,samaje perine
+Ty Johnson,BUF,RB,62.79846203545083,ty johnson
+Khalil Herbert,IND,RB,87.30111820425464,khalil herbert
+Jarquez Hunter,LAR,RB,51.96653466422365,jarquez hunter
+Antonio Gibson,NE,RB,49.821184516853066,antonio gibson
+Elijah Mitchell,KC,RB,44.185240383507434,elijah mitchell
+Kenneth Gainwell,PIT,RB,40.255437450913576,kenneth gainwell
+Kyle Monangai,CHI,RB,37.865487362460435,kyle monangai
+Devin Singletary,NYG,RB,42.794273458510126,devin singletary
+Trevor Etienne,CAR,RB,30.03755698502372,trevor etienne
+Tahj Brooks,CIN,RB,35.028204196429066,tahj brooks
+Will Shipley,PHI,RB,25.556148737880353,will shipley
+Sean Tucker,TB,RB,32.36178761597017,sean tucker
+Devin Neal,NO,RB,25.464035312149825,devin neal
+Emanuel Wilson,GB,RB,24.928371054379443,emanuel wilson
+Jaleel McLaughlin,DEN,RB,16.030872010925066,jaleel mclaughlin
+Zamir White,LV,RB,19.375429817347875,zamir white
+A.J. Dillon,PHI,RB,14.668579379150621,a j dillon
+DJ Giddens,IND,RB,-4.224173983395042,dj giddens
+Ollie Gordon II,MIA,RB,-6.67804948540712,ollie gordon
+Jordan James,SF,RB,-8.953341635432519,jordan james
+Brashard Smith,KC,RB,-18.852481418096865,brashard smith
+Isaiah Davis,NYJ,RB,-8.698489495246509,isaiah davis
+Audric Estime,DEN,RB,-9.571096336002231,audric estime
+Amar Johnson,GB,RB,-8.533918083021803,amar johnson
+Zavier Scott,MIN,RB,-12.283134601967086,zavier scott
+Kyle Juszczyk,SF,RB,-37.00772488065576,kyle juszczyk
+Chris Brooks,GB,RB,-17.205837203884382,chris brooks
+Clyde Edwards-Helaire,NO,RB,-20.731079744901248,clyde edwards helaire
+Kimani Vidal,LAC,RB,-31.0831617454104,kimani vidal
+Chris Rodriguez Jr.,WAS,RB,-32.088794089808744,chris rodriguez
+Sincere McCormick,LV,RB,-30.912947479050086,sincere mccormick
+Emari Demercado,ARI,RB,-28.42996342030614,emari demercado
+Cam Akers,NO,RB,-35.077725065404735,cam akers
+Ty Chandler,MIN,RB,-39.02814071342007,ty chandler
+Kalel Mullings,TEN,RB,-43.336251503306585,kalel mullings
+Damien Martinez,SEA,RB,-42.843538979689114,damien martinez
+Dameon Pierce,HOU,RB,-44.25414779098017,dameon pierce
+Patrick Taylor Jr.,SF,RB,-46.89058566737225,patrick taylor
+Tyler Goodson,IND,RB,-54.56641870997269,tyler goodson
+Rasheen Ali,BAL,RB,-51.45849726606479,rasheen ali
+Jeremy McNichols,WAS,RB,-55.07957726444638,jeremy mcnichols
+Raheem Blackshear,CAR,RB,-49.16505293070777,raheem blackshear
+Michael Burton,DEN,RB,-69.61218461234532,michael burton
+Craig Reynolds,DET,RB,-61.27103756386854,craig reynolds
+Travis Homer,CHI,RB,-55.60968884024791,travis homer
+Ronnie Rivers,LAR,RB,-53.33964840749495,ronnie rivers
+Alec Ingold,MIA,RB,-69.51615927261362,alec ingold
+Pierre Strong Jr.,CLE,RB,-60.22027437506672,pierre strong
+C.J. Ham,MIN,RB,-74.15805201489874,c j ham
+Michael Carter,ARI,RB,-62.39654724091273,michael carter
+LeQuint Allen Jr.,JAC,RB,-64.7258044499382,lequint allen
+Carson Steele,KC,RB,-57.34545270441536,carson steele
+Jordan Mims,TEN,RB,-63.50869361303051,jordan mims
+Israel Abanikanda,GB,RB,-67.51368375114494,israel abanikanda
+Kenny McIntosh,SEA,RB,-71.4181272085259,kenny mcintosh
+Hassan Haskins,LAC,RB,-75.04606515635359,hassan haskins
+Dare Ogunbowale,HOU,RB,-72.48763880713982,dare ogunbowale
+Julius Chestnut,TEN,RB,-73.51252903170287,julius chestnut
+Frank Gore Jr.,BUF,RB,-73.115647622605,frank gore
+Patrick Ricard,BAL,RB,-82.01237092624851,patrick ricard
+Deuce Vaughn,DAL,RB,-75.02163923619992,deuce vaughn
+Gary Brightwell,CIN,RB,-76.64172225517963,gary brightwell
+Eric Gray,NYG,RB,-74.09207381890944,eric gray
+Jashaun Corbin,ATL,RB,-78.7116326686046,jashaun corbin
+Darrynton Evans,BUF,RB,-83.92153639856403,darrynton evans
+Hunter Luepke,DAL,RB,-83.02756430592113,hunter luepke
+DeeJay Dallas,ARI,RB,-81.89424063258484,deejay dallas
+Trey Sermon,PIT,RB,-85.23985804279899,trey sermon
+Zonovan Knight,ARI,RB,-89.03784253274699,zonovan knight
+Elijah Dotson,ATL,RB,-89.07573917837477,elijah dotson
+Velus Jones Jr.,NO,RB,-89.38326141010366,velus jones
+Terrell Jennings,NE,RB,-89.34478682805104,terrell jennings
+Jase McClellan,TB,RB,-89.83804253151689,jase mcclellan
+Dylan Laube,LV,RB,-91.85149561730614,dylan laube
+Robbie Ouzts,SEA,RB,-94.68886773817762,robbie ouzts
+Carlos Washington Jr.,ATL,RB,-91.94190270818928,carlos washington
+Scott Matlock,LAC,RB,-94.56312312864252,scott matlock
+Raheim Sanders,LAC,RB,-92.78019938673762,raheim sanders
+Ameer Abdullah,SF,RB,-92.89344919034322,ameer abdullah
+Lan Larison,NE,RB,-93.73174586889158,lan larison
+Tyler Badie,DEN,RB,-94.05718424122287,tyler badie
+Phil Mafah,DAL,RB,-94.05718424122287,phil mafah
+Jeff Wilson Jr.,SF,RB,-94.05718424122287,jeff wilson
+Trayveon Williams,CLE,RB,-95.43178702998352,trayveon williams
+George Holani,SEA,RB,-94.99730936701557,george holani
+D'Ernest Johnson,BAL,RB,-94.99730936701557,d ernest johnson
+Avery Williams,PHI,RB,-93.93162158958553,avery williams
+Keilan Robinson,PHI,RB,-96.88898097496224,keilan robinson
+Sione Vaki,DET,RB,-96.87755961860101,sione vaki
+JaMycal Hasty,NE,RB,-97.11259090004918,jamycal hasty
+Myles Gaskin,BAL,RB,-100.15657620251427,myles gaskin
+Nyheim Miller-Hines,LAC,RB,-100.15657620251427,nyheim miller hines
+Alexander Mattison,MIA,RB,-100.15657620251427,alexander mattison
+Mike Boone,MIA,RB,-100.15657620251427,mike boone
+Andrew Beck,NYJ,RB,-100.15657620251427,andrew beck
+Jakob Johnson,HOU,RB,-100.15657620251427,jakob johnson
+Ke'Shawn Vaughn,SF,RB,-100.15657620251427,ke shawn vaughn
+Salvon Ahmed,IND,RB,-100.15657620251427,salvon ahmed
+Reggie Gilliam,BUF,RB,-100.15657620251427,reggie gilliam
+Jonathan Ward,NYG,RB,-100.15657620251427,jonathan ward
+Jermar Jefferson,TEN,RB,-100.15657620251427,jermar jefferson
+Demetric Felton Jr.,WAS,RB,-100.15657620251427,demetric felton
+Kene Nwangwu,NYJ,RB,-100.15657620251427,kene nwangwu
+Jaret Patterson,LAC,RB,-100.15657620251427,jaret patterson
+Deon Jackson,DET,RB,-100.15657620251427,deon jackson
+Tyrion Davis-Price,GB,RB,-100.15657620251427,tyrion davis price
+Keaontay Ingram,KC,RB,-100.15657620251427,keaontay ingram
+Brittain Brown,CHI,RB,-100.15657620251427,brittain brown
+Malik Davis,DAL,RB,-100.15657620251427,malik davis
+Evan Hull,PIT,RB,-100.15657620251427,evan hull
+Lew Nichols III,PIT,RB,-100.15657620251427,lew nichols
+Deneric Prince,NE,RB,-100.15657620251427,deneric prince
+Ben VanSumeren,PHI,RB,-100.15657620251427,ben vansumeren
+Brady Russell,SEA,RB,-100.15657620251427,brady russell
+Owen Wright,TB,RB,-100.15657620251427,owen wright
+Jonathon Brooks,CAR,RB,-100.15657620251427,jonathon brooks
+Jawhar Jordan,HOU,RB,-100.15657620251427,jawhar jordan
+Dante Miller,NYG,RB,-100.15657620251427,dante miller
+Blake Watson,DEN,RB,-100.15657620251427,blake watson
+Jacob Saylors,DET,RB,-100.15657620251427,jacob saylors
+Michael Wiley,KC,RB,-100.15657620251427,michael wiley
+British Brooks,HOU,RB,-100.15657620251427,british brooks
+Cody Schrader,LAR,RB,-100.15657620251427,cody schrader
+Aaron Shampklin,MIA,RB,-100.15657620251427,aaron shampklin
+Kendall Milton,CIN,RB,-100.15657620251427,kendall milton
+Chris Collier,LV,RB,-100.15657620251427,chris collier
+Donovan Edwards,NYJ,RB,-100.15657620251427,donovan edwards
+Corey Kiner,SF,RB,-100.15657620251427,corey kiner
+,nan,WR,,
+Ja'Marr Chase,CIN,WR,741.4592314193128,ja marr chase
+Justin Jefferson,MIN,WR,631.2800798762102,justin jefferson
+CeeDee Lamb,DAL,WR,606.1551705534737,ceedee lamb
+Puka Nacua,LAR,WR,592.2121094116089,puka nacua
+Malik Nabers,NYG,WR,575.207906484793,malik nabers
+Nico Collins,HOU,WR,564.103297159205,nico collins
+Brian Thomas Jr.,JAC,WR,506.6408353760876,brian thomas
+Amon-Ra St. Brown,DET,WR,499.4385865294113,amon ra st brown
+A.J. Brown,PHI,WR,481.7948450885499,a j brown
+Drake London,ATL,WR,472.0022083264965,drake london
+Tyreek Hill,MIA,WR,464.2699070018868,tyreek hill
+Mike Evans,TB,WR,421.9287410536184,mike evans
+Ladd McConkey,LAC,WR,463.8124040814948,ladd mcconkey
+Tee Higgins,CIN,WR,429.030406365489,tee higgins
+Terry McLaurin,WAS,WR,433.168133619459,terry mclaurin
+Davante Adams,LAR,WR,428.6985587000921,davante adams
+DK Metcalf,PIT,WR,434.41464436087745,dk metcalf
+Marvin Harrison Jr.,ARI,WR,423.1927362665701,marvin harrison
+Jaxon Smith-Njigba,SEA,WR,427.8963804911134,jaxon smith njigba
+Xavier Worthy,KC,WR,368.4883459287364,xavier worthy
+Zay Flowers,BAL,WR,397.39078222330363,zay flowers
+Garrett Wilson,NYJ,WR,414.58156261044707,garrett wilson
+Courtland Sutton,DEN,WR,389.87297489012496,courtland sutton
+DJ Moore,CHI,WR,392.41202813710845,dj moore
+Calvin Ridley,TEN,WR,394.9152163200538,calvin ridley
+Jameson Williams,DET,WR,377.6754193582967,jameson williams
+DeVonta Smith,PHI,WR,369.25669240021176,devonta smith
+George Pickens,DAL,WR,378.1282719424149,george pickens
+Jerry Jeudy,CLE,WR,397.80301061803726,jerry jeudy
+Deebo Samuel Sr.,WAS,WR,345.10629726763193,deebo samuel
+Jakobi Meyers,LV,WR,357.2469326590218,jakobi meyers
+Jauan Jennings,SF,WR,348.83328577469166,jauan jennings
+Jaylen Waddle,MIA,WR,356.0978707959297,jaylen waddle
+Tetairoa McMillan,CAR,WR,344.75083037790836,tetairoa mcmillan
+Jayden Reed,GB,WR,312.1749547482816,jayden reed
+Travis Hunter,JAC,WR,329.54176793711054,travis hunter
+Rashee Rice,KC,WR,318.5039080321999,rashee rice
+Ricky Pearsall,SF,WR,316.980205593724,ricky pearsall
+Matthew Golden,GB,WR,314.99203885179463,matthew golden
+Chris Godwin,TB,WR,319.2610587284479,chris godwin
+Rome Odunze,CHI,WR,323.1087337115754,rome odunze
+Chris Olave,NO,WR,342.1419985070961,chris olave
+Keon Coleman,BUF,WR,304.5790538463236,keon coleman
+Stefon Diggs,NE,WR,315.97206042441474,stefon diggs
+Jordan Addison,MIN,WR,297.3694395106398,jordan addison
+Rashid Shaheed,NO,WR,312.1172205606746,rashid shaheed
+Cooper Kupp,SEA,WR,300.5259378034803,cooper kupp
+Khalil Shakir,BUF,WR,295.2390244762798,khalil shakir
+Darnell Mooney,ATL,WR,293.123185115667,darnell mooney
+Michael Pittman Jr.,IND,WR,303.4492953147721,michael pittman
+Marvin Mims Jr.,DEN,WR,262.9248471589487,marvin mims
+Rashod Bateman,BAL,WR,250.76353698288017,rashod bateman
+Josh Downs,IND,WR,262.7093396435234,josh downs
+Marquise Brown,KC,WR,238.80903820284266,marquise brown
+Keenan Allen,LAC,WR,228.3195078545602,keenan allen
+Cedric Tillman,CLE,WR,243.6660004733352,cedric tillman
+Adam Thielen,CAR,WR,232.3322165859732,adam thielen
+Emeka Egbuka,TB,WR,226.26212490106371,emeka egbuka
+Christian Kirk,HOU,WR,237.93522420262568,christian kirk
+Xavier Legette,CAR,WR,217.70596748379552,xavier legette
+Jayden Higgins,HOU,WR,220.9841126802866,jayden higgins
+Brandon Aiyuk,SF,WR,220.8551155435735,brandon aiyuk
+Romeo Doubs,GB,WR,199.23199043587505,romeo doubs
+Wan'Dale Robinson,NYG,WR,215.9771774405496,wan dale robinson
+Joshua Palmer,BUF,WR,198.72478527913773,joshua palmer
+Tyler Lockett,TEN,WR,196.03718630544105,tyler lockett
+Luther Burden III,CHI,WR,195.85945464659875,luther burden
+DeMario Douglas,NE,WR,197.18372183157615,demario douglas
+Michael Wilson,ARI,WR,180.99422887711992,michael wilson
+Jack Bech,LV,WR,190.85368229610867,jack bech
+Tre' Harris,LAC,WR,182.3677074740314,tre harris
+Calvin Austin III,PIT,WR,179.31689094286355,calvin austin
+Alec Pierce,IND,WR,174.01217741637885,alec pierce
+Jalen McMillan,TB,WR,167.0809639579047,jalen mcmillan
+Quentin Johnston,LAC,WR,168.29414643932213,quentin johnston
+Brandin Cooks,NO,WR,173.5700279770379,brandin cooks
+Kyle Williams,NE,WR,176.60256973854683,kyle williams
+Dyami Brown,JAC,WR,163.3266303320983,dyami brown
+Darius Slayton,NYG,WR,164.21166682951537,darius slayton
+Tutu Atwell,LAR,WR,175.4351346966348,tutu atwell
+DeAndre Hopkins,BAL,WR,149.8470697013278,deandre hopkins
+Nick Westbrook-Ikhine,MIA,WR,152.57827112864635,nick westbrook ikhine
+Diontae Johnson,CLE,WR,169.34658452362333,diontae johnson
+Josh Reynolds,NYJ,WR,159.5787204344346,josh reynolds
+Ray-Ray McCloud III,ATL,WR,161.13198643246363,ray ray mccloud
+Jalen Tolbert,DAL,WR,141.60723163198918,jalen tolbert
+Tre Tucker,LV,WR,139.5396892593921,tre tucker
+Jalen Nailor,MIN,WR,128.9389650363813,jalen nailor
+Andrei Iosivas,CIN,WR,126.68470418380237,andrei iosivas
+Jordan Whittington,LAR,WR,136.2025526320928,jordan whittington
+Marquez Valdes-Scantling,SEA,WR,137.52175744585443,marquez valdes scantling
+Jalen Coker,CAR,WR,143.2595669429907,jalen coker
+Tory Horton,SEA,WR,143.48060143082373,tory horton
+Troy Franklin,DEN,WR,121.80515153911995,troy franklin
+Dont'e Thornton Jr.,LV,WR,131.33927174717837,dont e thornton
+Dontayvion Wicks,GB,WR,117.79866336935633,dontayvion wicks
+Noah Brown,WAS,WR,133.40809376208944,noah brown
+Christian Watson,GB,WR,123.0280903271201,christian watson
+Adonai Mitchell,IND,WR,124.27536765201653,adonai mitchell
+Russell Gage Jr.,SF,WR,120.17730208796412,russell gage
+Allen Lazard,NYJ,WR,117.05354254949513,allen lazard
+Elic Ayomanor,TEN,WR,110.32605503882628,elic ayomanor
+K.J. Osborn,WAS,WR,104.26844283458618,k j osborn
+Curtis Samuel,BUF,WR,93.65560443144516,curtis samuel
+Jaylin Noel,HOU,WR,99.14559322098745,jaylin noel
+Anthony Miller,BAL,WR,93.63497591476477,anthony miller
+Devaughn Vele,DEN,WR,97.0733251224038,devaughn vele
+Pat Bryant,DEN,WR,97.74457030735742,pat bryant
+Kayshon Boutte,NE,WR,94.90218202091349,kayshon boutte
+Greg Dortch,ARI,WR,89.80712933291302,greg dortch
+Van Jefferson,TEN,WR,93.13236595037068,van jefferson
+Ja'Lynn Polk,NE,WR,91.78883443848642,ja lynn polk
+Roman Wilson,PIT,WR,89.86786204894766,roman wilson
+Malik Washington,MIA,WR,92.57605193632952,malik washington
+Tim Patrick,DET,WR,77.67227026629995,tim patrick
+Skyy Moore,KC,WR,78.75273695385567,skyy moore
+KaVontae Turpin,DAL,WR,71.73327490814452,kavontae turpin
+Parker Washington,JAC,WR,78.5771505993806,parker washington
+Demarcus Robinson,SF,WR,72.50759245368958,demarcus robinson
+Jermaine Burton,CIN,WR,70.95335015655306,jermaine burton
+Chimere Dike,TEN,WR,72.14747358635948,chimere dike
+Tai Felton,MIN,WR,60.84877983928126,tai felton
+Tyler Johnson,NYJ,WR,60.09024054524733,tyler johnson
+JuJu Smith-Schuster,KC,WR,56.96525579615011,juju smith schuster
+Luke McCaffrey,WAS,WR,54.18275007102026,luke mccaffrey
+Kendrick Bourne,NE,WR,51.16482583502841,kendrick bourne
+A.T. Perry,DEN,WR,44.95218095305272,a t perry
+Zay Jones,ARI,WR,44.13111237506125,zay jones
+Robert Woods,PIT,WR,43.517572126465254,robert woods
+Kalif Raymond,DET,WR,45.73980210023424,kalif raymond
+Elijah Moore,BUF,WR,35.6279767016281,elijah moore
+Jalen Royals,KC,WR,34.4195333635533,jalen royals
+Jalin Hyatt,NYG,WR,38.689160901273155,jalin hyatt
+Isaac TeSlaa,DET,WR,32.69852029627546,isaac teslaa
+Malachi Corley,NYJ,WR,32.74482754733524,malachi corley
+Jahan Dotson,PHI,WR,32.65138576881278,jahan dotson
+Xavier Hutchinson,HOU,WR,31.078823510387096,xavier hutchinson
+Michael Gallup,WAS,WR,23.13235567581444,michael gallup
+Jake Bobo,SEA,WR,25.04114041225232,jake bobo
+Jaylin Lane,WAS,WR,21.706081393342046,jaylin lane
+Irvin Charles,NYJ,WR,23.184231433671876,irvin charles
+Arian Smith,NYJ,WR,23.13313711243194,arian smith
+Jha'Quan Jackson,TEN,WR,24.81816184553842,jha quan jackson
+Savion Williams,GB,WR,16.49108195522953,savion williams
+Mack Hollins,NE,WR,16.78209038242456,mack hollins
+Erik Ezukanma,MIA,WR,17.95550887995182,erik ezukanma
+Xavier Restrepo,TEN,WR,13.712348892892159,xavier restrepo
+KhaDarel Hodge,ATL,WR,18.47390778765504,khadarel hodge
+Olamide Zaccheaus,CHI,WR,10.530931834148376,olamide zaccheaus
+DeAndre Carter,CLE,WR,18.049478545579586,deandre carter
+Tylan Wallace,BAL,WR,7.088285487957806,tylan wallace
+Jamal Agnew,ATL,WR,5.422685680756114,jamal agnew
+Simi Fehoko,ARI,WR,6.157841943095384,simi fehoko
+Cedrick Wilson Jr.,NO,WR,5.829571755977192,cedrick wilson
+KeAndre Lambert-Smith,LAC,WR,0.7869019906877779,keandre lambert smith
+Hunter Renfrow,CAR,WR,3.783446853386398,hunter renfrow
+Devontez Walker,BAL,WR,-2.9916293124999913,devontez walker
+Bo Melton,GB,WR,-1.1681872265982771,bo melton
+Ben Skowronek,PIT,WR,-2.397675865219845,ben skowronek
+Jamari Thrash,CLE,WR,-1.1326077662740592,jamari thrash
+Maurice Alexander,CHI,WR,-4.573932442042828,maurice alexander
+Samori Toure,CHI,WR,-4.78162364975929,samori toure
+Dante Pettis,NO,WR,-3.52434730180239,dante pettis
+Xavier Weaver,ARI,WR,-6.591738610736389,xavier weaver
+Malik Heath,GB,WR,-6.224435722782097,malik heath
+David Moore,CAR,WR,-3.808704708297242,david moore
+Tommy Mellott,LV,WR,-7.703993567211668,tommy mellott
+Johnny Wilson,PHI,WR,-9.539778347721025,johnny wilson
+Justin Watson,HOU,WR,-8.422620823823078,justin watson
+Tim Jones,MIN,WR,-9.469894533791255,tim jones
+Derius Davis,LAC,WR,-11.00707308752064,derius davis
+Sterling Shepard,TB,WR,-11.737951250675259,sterling shepard
+Tyquan Thornton,KC,WR,-13.773653435761027,tyquan thornton
+Charlie Jones,CIN,WR,-13.196489129446078,charlie jones
+Kendric Pryor,CIN,WR,-15.28059285826195,kendric pryor
+Jonathan Mingo,DAL,WR,-12.86669784008307,jonathan mingo
+Trishton Jackson,ARI,WR,-15.744054801173515,trishton jackson
+Jordan Watkins,SF,WR,-15.548719161935058,jordan watkins
+Chris Blair,ATL,WR,-16.43952295875619,chris blair
+Dareke Young,SEA,WR,-16.671653411194185,dareke young
+Cody White,SEA,WR,-16.708830795447252,cody white
+Jalen Brooks,DAL,WR,-16.93189510096564,jalen brooks
+Bryce Oliver,TEN,WR,-17.266491559243235,bryce oliver
+Austin Trammell,JAC,WR,-16.560121258434986,austin trammell
+Xavier Gipson,NYJ,WR,-12.083883515154525,xavier gipson
+John Metchie III,PHI,WR,-17.845956609490358,john metchie
+Britain Covey,LAR,WR,-20.388228797090676,britain covey
+Dee Eskridge,MIA,WR,-18.991814356114844,dee eskridge
+Miles Boykin,CHI,WR,-18.19145521099352,miles boykin
+Lil'Jordan Humphrey,NYG,WR,-16.305149485204318,lil jordan humphrey
+Brycen Tremayne,CAR,WR,-19.31767888181106,brycen tremayne
+Scotty Miller,PIT,WR,-18.226796598940613,scotty miller
+David Bell,CLE,WR,-18.1377434568301,david bell
+Tyler Scott,CHI,WR,-20.918731386391926,tyler scott
+Devin Duvernay,CHI,WR,-18.356804035405933,devin duvernay
+Mecole Hardman Jr.,GB,WR,-18.74591120981136,mecole hardman
+Nick Nash,ATL,WR,-19.76013550023591,nick nash
+Ainias Smith,PHI,WR,-23.04644368811007,ainias smith
+Tez Johnson,TB,WR,-22.908636294323376,tez johnson
+Ryan Flournoy,DAL,WR,-24.56624548790941,ryan flournoy
+Jacob Cowing,SF,WR,-25.180428291910683,jacob cowing
+Anthony Gould,IND,WR,-24.107001240266023,anthony gould
+Laviska Shenault Jr.,BUF,WR,-25.023276242171764,laviska shenault
+Ashton Dulin,IND,WR,-24.682038618673612,ashton dulin
+Trent Sherfield Sr.,DEN,WR,-24.502792862628844,trent sherfield
+Isaiah Williams,CIN,WR,-25.454031755406618,isaiah williams
+Steven Sims Jr.,SEA,WR,-25.62901653344638,steven sims
+Tank Dell,HOU,WR,-23.95866920032882,tank dell
+Isaiah Neyor,GB,WR,-23.95866920032882,isaiah neyor
+Kevin Austin Jr.,NO,WR,-25.246340547690163,kevin austin
+Zach Pascal,NYG,WR,-25.687998204150585,zach pascal
+Jimmy Horn Jr.,CAR,WR,-26.2438229716406,jimmy horn
+Trey Palmer,TB,WR,-28.72760180374925,trey palmer
+Jason Brownlee,KC,WR,-27.785429057891065,jason brownlee
+Braxton Berrios,HOU,WR,-28.60742496895982,braxton berrios
+Chris Moore,WAS,WR,-28.15720290042172,chris moore
+LaJohntay Wester,BAL,WR,-28.528976742952384,lajohntay wester
+Casey Washington,ATL,WR,-29.381421622502497,casey washington
+Nikko Remigio,KC,WR,-30.62824359299884,nikko remigio
+Ihmir Smith-Marsette,NYG,WR,-28.479844994201137,ihmir smith marsette
+Trenton Irwin,JAC,WR,-32.140859209998844,trenton irwin
+Xavier Smith,LAR,WR,-28.530559479950163,xavier smith
+Tom Kennedy,DET,WR,-33.09928428557595,tom kennedy
+Mason Kinsey,TEN,WR,-33.09928428557595,mason kinsey
+Laquon Treadwell,IND,WR,-33.09928428557595,laquon treadwell
+River Cracraft,WAS,WR,-33.09928428557595,river cracraft
+Trent Taylor,SF,WR,-33.09928428557595,trent taylor
+Keith Kirkwood,BAL,WR,-33.09928428557595,keith kirkwood
+Phillip Dorsett II,LV,WR,-33.09928428557595,phillip dorsett
+Equanimeous St. Brown,SF,WR,-33.09928428557595,equanimeous st brown
+,nan,TE,,
+Brock Bowers,LV,TE,437.3210496304107,brock bowers
+George Kittle,SF,TE,406.5439984122424,george kittle
+Trey McBride,ARI,TE,416.7430398083176,trey mcbride
+Mark Andrews,BAL,TE,244.38956439912832,mark andrews
+Sam LaPorta,DET,TE,255.21658031214096,sam laporta
+Travis Kelce,KC,TE,256.2016152048419,travis kelce
+T.J. Hockenson,MIN,TE,259.8734394723833,t j hockenson
+David Njoku,CLE,TE,245.42145993446044,david njoku
+Tucker Kraft,GB,TE,216.52179160097825,tucker kraft
+Tyler Warren,IND,TE,216.74671633392407,tyler warren
+Dallas Goedert,PHI,TE,209.96564543090614,dallas goedert
+Zach Ertz,WAS,TE,191.65914103731055,zach ertz
+Dalton Kincaid,BUF,TE,202.97081097240965,dalton kincaid
+Evan Engram,DEN,TE,210.30849770995687,evan engram
+Kyle Pitts Sr.,ATL,TE,198.1930673752706,kyle pitts
+Jake Ferguson,DAL,TE,210.7037417050143,jake ferguson
+Hunter Henry,NE,TE,194.88502169518165,hunter henry
+Darren Waller,MIA,TE,193.7392987858243,darren waller
+Isaiah Likely,BAL,TE,167.39355716688968,isaiah likely
+Jonnu Smith,PIT,TE,186.3934351817418,jonnu smith
+Colston Loveland,CHI,TE,188.44876504155883,colston loveland
+Cade Otton,TB,TE,182.6590979953715,cade otton
+Brenton Strange,JAC,TE,186.86155398267854,brenton strange
+Mike Gesicki,CIN,TE,179.48154912934686,mike gesicki
+Chig Okonkwo,TEN,TE,181.9361030793629,chig okonkwo
+Juwan Johnson,NO,TE,172.87323350961861,juwan johnson
+Dalton Schultz,HOU,TE,174.6206945063147,dalton schultz
+Pat Freiermuth,PIT,TE,166.60851910695956,pat freiermuth
+Tyler Higbee,LAR,TE,148.9628347779061,tyler higbee
+Robbie Ouzts,SEA,TE,160.2005654740947,robbie ouzts
+Theo Johnson,NYG,TE,156.36980966418602,theo johnson
+Mason Taylor,NYJ,TE,151.70614049921898,mason taylor
+Elijah Arroyo,SEA,TE,143.32514900996358,elijah arroyo
+Will Dissly,LAC,TE,131.08554400656286,will dissly
+Noah Fant,CIN,TE,127.92374993955853,noah fant
+Ja'Tavion Sanders,CAR,TE,132.22035542494376,ja tavion sanders
+Tyler Conklin,LAC,TE,115.8924628373779,tyler conklin
+AJ Barner,SEA,TE,111.68663896716863,aj barner
+Noah Gray,KC,TE,104.68178068898409,noah gray
+Cole Kmet,CHI,TE,104.92753348343544,cole kmet
+Foster Moreau,NO,TE,94.09589949048379,foster moreau
+Austin Hooper,NE,TE,95.85147770715614,austin hooper
+Michael Mayer,LV,TE,94.46746709657505,michael mayer
+Dawson Knox,BUF,TE,88.41163150071343,dawson knox
+Terrance Ferguson,LAR,TE,87.92707144959685,terrance ferguson
+Josh Oliver,MIN,TE,79.79069539701344,josh oliver
+Harold Fannin Jr.,CLE,TE,86.11835200703503,harold fannin
+Oronde Gadsden II,LAC,TE,75.92989127225455,oronde gadsden
+Tommy Tremble,CAR,TE,73.1012152656132,tommy tremble
+Luke Musgrave,GB,TE,73.17600226130276,luke musgrave
+Brock Wright,DET,TE,61.4797797337062,brock wright
+Ben Sinnott,WAS,TE,70.67642989547197,ben sinnott
+Cade Stover,HOU,TE,71.00695490496362,cade stover
+Taysom Hill,NO,TE,48.12941636859035,taysom hill
+Gunnar Helm,TEN,TE,70.27547037720554,gunnar helm
+Jeremy Ruckert,NYJ,TE,66.29269896464118,jeremy ruckert
+Adam Trautman,DEN,TE,58.481569163009034,adam trautman
+Luke Schoonmaker,DAL,TE,57.749917739532954,luke schoonmaker
+Charlie Woerner,ATL,TE,56.578857252062164,charlie woerner
+Daniel Bellinger,NYG,TE,58.27000608416899,daniel bellinger
+Julian Hill,MIA,TE,56.621204102159055,julian hill
+Jake Briningstool,KC,TE,53.14845302410697,jake briningstool
+Jelani Woods,IND,TE,50.13716481020579,jelani woods
+Payne Durham,TB,TE,49.303236802650424,payne durham
+Josh Whyle,TEN,TE,57.66141511584199,josh whyle
+Elijah Higgins,ARI,TE,50.61887653386168,elijah higgins
+Keleki Latu,BUF,TE,49.90452398336933,keleki latu
+Darnell Washington,PIT,TE,52.89007776899782,darnell washington
+Johnny Mundt,JAC,TE,51.78251052844209,johnny mundt
+Grant Calcaterra,PHI,TE,49.31765302376258,grant calcaterra
+Colby Parkinson,LAR,TE,48.84084766687388,colby parkinson
+Connor Heyward,PIT,TE,44.89023238900036,connor heyward
+Drew Ogletree,IND,TE,42.16233308291062,drew ogletree
+Drew Sample,CIN,TE,42.522165899632434,drew sample
+Pharaoh Brown,MIA,TE,44.04186370194679,pharaoh brown
+Nate Adkins,DEN,TE,35.348856358710854,nate adkins
+Teagan Quitoriano,ATL,TE,41.28314683907438,teagan quitoriano
+Lawrence Cager,WAS,TE,34.95788205979523,lawrence cager
+Gavin Bartholomew,MIN,TE,38.68783671076628,gavin bartholomew
+Brevyn Spann-Ford,DAL,TE,37.499193339409956,brevyn spann ford
+Lucas Krull,DEN,TE,39.757522427397355,lucas krull
+Quintin Morris,JAC,TE,37.67373251712923,quintin morris
+Devin Culp,TB,TE,36.03841061858098,devin culp
+Charlie Kolar,BAL,TE,36.73007269829178,charlie kolar
+Tanner McLachlan,CIN,TE,36.796654093133625,tanner mclachlan
+Hunter Long,JAC,TE,38.92429073702633,hunter long
+Giovanni Ricci,MIN,TE,42.31600987471353,giovanni ricci
+Luke Farrell,SF,TE,36.54867077355938,luke farrell
+Brenden Bates,CLE,TE,34.94168622017995,brenden bates
+Jaheim Bell,NE,TE,35.483573088382805,jaheim bell
+John Bates,WAS,TE,33.3589804019812,john bates
+Tanner Conner,MIA,TE,34.63328793559261,tanner conner
+Blake Whiteheart,CLE,TE,34.67206140673203,blake whiteheart
+Kenny Yeboah,DET,TE,34.66483613397052,kenny yeboah
+Eric Saubert,SEA,TE,34.88638870808774,eric saubert
+Luke Lachey,HOU,TE,33.27116422944977,luke lachey
+Travis Vokolek,ARI,TE,33.02837687764296,travis vokolek
+Tip Reiman,ARI,TE,34.329521872895484,tip reiman
+Brayden Willis,SF,TE,32.377561764501365,brayden willis
+Mitchell Evans,CAR,TE,33.98860492786893,mitchell evans
+Stone Smartt,NYJ,TE,35.18971373018991,stone smartt
+Cam Grandy,CIN,TE,32.6367504519787,cam grandy
+Jared Wiley,KC,TE,32.09181962628474,jared wiley
+Greg Dulcich,NYG,TE,31.591264955681726,greg dulcich
+Chris Manhertz,NYG,TE,29.6784408441754,chris manhertz
+Durham Smythe,CHI,TE,30.270914487733688,durham smythe
+Robert Tonyan,KC,TE,29.11381931475527,robert tonyan
+Ian Thomas,LV,TE,29.715591726504837,ian thomas
+Mo Alie-Cox,IND,TE,26.931414580236726,mo alie cox
+Tre' McKitty,HOU,TE,27.779018301284204,tre mckitty
+Davis Allen,LAR,TE,27.34200106803195,davis allen
+Irv Smith Jr.,HOU,TE,26.473162569294892,irv smith
+Will Mallory,IND,TE,25.46592112267097,will mallory
+Dominique Dafney,CAR,TE,26.19111651531801,dominique dafney
+Kylen Granson,PHI,TE,25.679233771529653,kylen granson
+Tucker Fisk,LAC,TE,25.43746107221988,tucker fisk
+Tanner Hudson,CIN,TE,23.97972230888201,tanner hudson
+Jackson Hawes,BUF,TE,24.475610433183938,jackson hawes
+Erick All Jr.,CIN,TE,22.23737876510682,erick all
+Zach Davidson,BUF,TE,21.758544103224054,zach davidson
+Jack Stoll,NO,TE,22.51833165174009,jack stoll
+David Martin-Robinson,TEN,TE,21.348364331612917,david martin robinson
+Feleipe Franks,ATL,TE,21.089052938853314,feleipe franks
+James Mitchell,CAR,TE,20.99193799813059,james mitchell
+Nick Vannett,MIN,TE,18.580103289984663,nick vannett
+Harrison Bryant,HOU,TE,17.283546326186638,harrison bryant
+Tyree Jackson,WAS,TE,15.744202010581809,tyree jackson
+Stephen Carlson,CHI,TE,15.744202010581809,stephen carlson
+Josiah Deguara,ARI,TE,15.744202010581809,josiah deguara
+Dalton Keene,HOU,TE,15.744202010581809,dalton keene
+Albert Okwuegbunam Jr.,LV,TE,15.744202010581809,albert okwuegbunam
+Sean McKeon,IND,TE,15.744202010581809,sean mckeon
+Shane Zylstra,DET,TE,15.744202010581809,shane zylstra
+Tyler Mabry,CAR,TE,15.744202010581809,tyler mabry
+Ko Kieft,TB,TE,15.744202010581809,ko kieft
+Cole Turner,WAS,TE,15.744202010581809,cole turner
+John FitzPatrick,GB,TE,15.744202010581809,john fitzpatrick
+Nick Muse,PHI,TE,15.744202010581809,nick muse
+Jake Tonges,SF,TE,15.744202010581809,jake tonges
+Nikola Kalinic,ATL,TE,15.744202010581809,nikola kalinic
+Cameron Latu,PHI,TE,15.744202010581809,cameron latu
+Justin Shorter,LV,TE,15.744202010581809,justin shorter
+Zack Kuntz,NYJ,TE,15.744202010581809,zack kuntz
+Ben Sims,GB,TE,15.744202010581809,ben sims
+Princeton Fant,DAL,TE,15.744202010581809,princeton fant
+Cole Fotheringham,NE,TE,15.744202010581809,cole fotheringham
+John Stephens Jr.,DAL,TE,15.744202010581809,john stephens
+Colson Yankoff,WAS,TE,15.744202010581809,colson yankoff
+Thomas Odukoya,TEN,TE,15.744202010581809,thomas odukoya
+E.J. Jenkins,PHI,TE,15.744202010581809,e j jenkins
+Baylor Cupp,BAL,TE,15.744202010581809,baylor cupp
+Jack Westover,NE,TE,15.744202010581809,jack westover
+Thomas Fidone II,NYG,TE,15.744202010581809,thomas fidone
+Caleb Lohner,DEN,TE,15.744202010581809,caleb lohner
+Moliki Matavao,NO,TE,15.744202010581809,moliki matavao
+Matt Sokol,BUF,TE,15.744202010581809,matt sokol
+Mitchell Wilcox,MIA,TE,15.744202010581809,mitchell wilcox
+Brandon Aubrey,DAL,K,141.7,brandon aubrey
+Matt Gay,WAS,K,137.0,matt gay
+Chase McLaughlin,TB,K,136.4,chase mclaughlin
+Jake Elliott,PHI,K,134.10000000000002,jake elliott
+Jason Sanders,MIA,K,133.3,jason sanders
+Tyler Bass,BUF,K,132.1,tyler bass
+Cameron Dicker,LAC,K,131.2,cameron dicker
+Tyler Loop,BAL,K,129.7,tyler loop
+Evan McPherson,CIN,K,129.39999999999998,evan mcpherson
+Ka'imi Fairbairn,HOU,K,129.5,ka imi fairbairn
+Jake Bates,DET,K,129.1,jake bates
+Harrison Butker,KC,K,128.39999999999998,harrison butker
+Brandon McManus,GB,K,126.89999999999999,brandon mcmanus
+Younghoe Koo,ATL,K,126.2,younghoe koo
+Chris Boswell,PIT,K,126.0,chris boswell
+Wil Lutz,DEN,K,124.79999999999998,wil lutz
+Joshua Karty,LAR,K,124.69999999999999,joshua karty
+Jake Moody,SF,K,123.89999999999999,jake moody
+Will Reichard,MIN,K,124.0,will reichard
+Chad Ryland,ARI,K,123.20000000000002,chad ryland
+Daniel Carlson,LV,K,120.19999999999999,daniel carlson
+Cam Little,JAC,K,118.2,cam little
+Jason Myers,SEA,K,116.29999999999998,jason myers
+Cairo Santos,CHI,K,115.80000000000001,cairo santos
+Ryan Fitzgerald,CAR,K,115.60000000000001,ryan fitzgerald
+Spencer Shrader,IND,K,113.80000000000001,spencer shrader
+Nick Folk,NYJ,K,111.69999999999999,nick folk
+Blake Grupe,NO,K,110.9,blake grupe
+Joey Slye,TEN,K,109.2,joey slye
+Andy Borregales,NE,K,106.5,andy borregales
+Graham Gano,NYG,K,105.1,graham gano
+Dustin Hopkins,CLE,K,93.29999999999998,dustin hopkins
+Matthew Wright,CAR,K,65.4,matthew wright
+Harrison Mevis,NYJ,K,0.0,harrison mevis
+Parker Romo,NE,K,0.0,parker romo
+Jude McAtamney,NYG,K,0.0,jude mcatamney
+Caden Davis,BUF,K,0.0,caden davis
+Buffalo Bills,nan,DST,116.60000000000001,buffalo bills
+Denver Broncos,nan,DST,116.20000000000002,denver broncos
+Philadelphia Eagles,nan,DST,115.50000000000001,philadelphia eagles
+Houston Texans,nan,DST,115.4,houston texans
+Baltimore Ravens,nan,DST,113.49999999999999,baltimore ravens
+Dallas Cowboys,nan,DST,112.1,dallas cowboys
+Pittsburgh Steelers,nan,DST,110.8,pittsburgh steelers
+Green Bay Packers,nan,DST,108.89999999999999,green bay packers
+Minnesota Vikings,nan,DST,108.4,minnesota vikings
+New York Giants,nan,DST,108.7,new york giants
+Detroit Lions,nan,DST,104.9,detroit lions
+San Francisco 49ers,nan,DST,103.5,san francisco 49ers
+Los Angeles Chargers,nan,DST,103.9,los angeles chargers
+Tampa Bay Buccaneers,nan,DST,102.6,tampa bay buccaneers
+Kansas City Chiefs,nan,DST,102.50000000000001,kansas city chiefs
+Washington Commanders,nan,DST,102.29999999999998,washington commanders
+Indianapolis Colts,nan,DST,101.80000000000001,indianapolis colts
+Los Angeles Rams,nan,DST,102.3,los angeles rams
+Seattle Seahawks,nan,DST,101.0,seattle seahawks
+Chicago Bears,nan,DST,101.10000000000001,chicago bears
+Cleveland Browns,nan,DST,98.7,cleveland browns
+New York Jets,nan,DST,97.89999999999999,new york jets
+Arizona Cardinals,nan,DST,97.19999999999999,arizona cardinals
+Cincinnati Bengals,nan,DST,96.1,cincinnati bengals
+Miami Dolphins,nan,DST,93.7,miami dolphins
+Las Vegas Raiders,nan,DST,92.9,las vegas raiders
+Atlanta Falcons,nan,DST,91.9,atlanta falcons
+Jacksonville Jaguars,nan,DST,92.19999999999999,jacksonville jaguars
+New Orleans Saints,nan,DST,90.0,new orleans saints
+Tennessee Titans,nan,DST,89.80000000000001,tennessee titans
+New England Patriots,nan,DST,85.7,new england patriots
+Carolina Panthers,nan,DST,82.9,carolina panthers

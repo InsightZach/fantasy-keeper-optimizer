@@ -1,0 +1,224 @@
+Rank,Pos Rank,Player,Trends,Avg Pick,HI/LO,% Drafted,
+1,1,Ja'Marr Chase WR | CIN ,,1.75, 1/6,100.0
+2,1,Bijan Robinson RB | ATL,,2.56, 1/6,100.0
+3,2,Saquon Barkley RB | PHI,,3.14, 1/7,100.0
+4,3,Jahmyr Gibbs RB | DET,,4.07, 2/8,100.0
+5,2,Justin Jefferson WR | MIN ,,7.13, 3/15,100.0
+6,3,CeeDee Lamb WR | DAL,,7.40, 3/16,100.0
+7,4,Derrick Henry RB | BAL ,,9.06, 4/16,100.0
+8,5,Christian McCaffrey RB | SF , +1,10.01, 5/19,100.0
+9,6,De'Von Achane RB | MIA , -1,10.97, 5/20,100.0
+10,7,Ashton Jeanty RB | LV  *, +1,12.42, 6/21,100.0
+11,4,Malik Nabers WR | NYG , -1,13.65, 7/28,100.0
+12,8,Josh Jacobs RB | GB , +2,13.72, 6/25,100.0
+13,5,Amon-Ra St. Brown WR | DET, -1,13.78, 7/24,100.0
+14,6,Puka Nacua WR | LAR, -1,15.60, 8/26,100.0
+15,1,Lamar Jackson QB | BAL ,,16.64, 4/34,96.6
+16,7,Nico Collins WR | HOU ,,17.04, 9/30,100.0
+17,2,Josh Allen QB | BUF , +1,17.45, 3/33,96.6
+18,8,Brian Thomas Jr. WR | JAC , -1,19.69, 12/34,100.0
+19,9,Kyren Williams RB | LAR,,19.75, 9/32,100.0
+20,10,Bucky Irving RB | TB , +1,21.76, 13/32,100.0
+21,11,Jonathan Taylor RB | IND , -1,22.63, 12/38,100.0
+22,12,Chase Brown RB | CIN ,,23.22, 14/36,100.0
+23,1,Brock Bowers TE | LV , +2,25.61, 13/43,100.0
+24,3,Joe Burrow QB | CIN , +2,25.81, 6/47,96.6
+25,9,Drake London WR | ATL, -1,26.22, 16/42,100.0
+26,10,A.J. Brown WR | PHI , -3,26.95, 15/42,100.0
+27,13,Alvin Kamara RB | NO , +1,28.39, 13/48,100.0
+28,14,James Cook RB | BUF , +3,29.18, 16/42,100.0
+29,11,Ladd McConkey WR | LAC , -2,31.29, 20/49,100.0
+30,15,Breece Hall RB | NYJ , -1,32.15, 17/48,100.0
+31,12,Tee Higgins WR | CIN, -1,32.34, 20/46,100.0
+32,4,Jayden Daniels QB | WAS ,,32.36, 11/52,96.6
+33,5,Jalen Hurts QB | PHI ,,32.75, 8/52,96.6
+34,16,Kenneth Walker III RB | SEA ,,34.80, 22/49,100.0
+35,13,Davante Adams WR | LAR, +2,35.18, 19/52,100.0
+36,2,Trey McBride TE | ARI,,36.02, 21/55,100.0
+37,14,Tyreek Hill WR | MIA , -2,36.09, 20/55,100.0
+38,15,Mike Evans WR | TB , +1,37.68, 23/52,100.0
+39,3,George Kittle TE | SF , +1,39.18, 26/57,100.0
+40,16,Jaxon Smith-Njigba WR | SEA , -2,40.25, 26/57,100.0
+41,17,Omarion Hampton RB | LAC  *, +1,40.49, 25/61,99.8
+42,18,James Conner RB | ARI, -1,41.89, 27/58,100.0
+43,17,Terry McLaurin WR | WAS , +3,44.50, 29/61,100.0
+44,19,Chuba Hubbard RB | CAR , -1,45.33, 34/64,100.0
+45,18,Marvin Harrison Jr. WR | ARI , -1,45.74, 30/60,100.0
+46,6,Patrick Mahomes QB | KC , +1,49.30, 19/76,96.6
+47,19,Garrett Wilson WR | NYJ , -2,49.55, 30/70,100.0
+48,20,DK Metcalf WR | PIT,,50.42, 36/68,100.0
+49,20,Aaron Jones RB | MIN,,51.27, 34/74,99.8
+50,21,Xavier Worthy WR | KC,,51.89, 35/69,100.0
+51,21,TreVeyon Henderson RB | NE  *, +5,52.27, 35/74,99.8
+52,22,D'Andre Swift RB | CHI ,,52.62, 36/72,100.0
+53,22,DJ Moore WR | CHI , -2,53.76, 40/70,100.0
+54,23,Courtland Sutton WR | DEN , -1,56.18, 41/78,100.0
+55,7,Baker Mayfield QB | TB , +4,58.31, 26/93,96.6
+56,23,David Montgomery RB | DET, -2,58.67, 40/81,100.0
+57,24,DeVonta Smith WR | PHI , +1,59.17, 43/77,100.0
+58,4,Sam LaPorta TE | DET , -1,60.62, 39/93,99.6
+59,24,Joe Mixon RB | HOU , -4,61.10, 39/89,100.0
+60,25,RJ Harvey RB | DEN  *,,61.66, 42/90,99.8
+61,5,Travis Kelce TE | KC, +1,62.15, 36/95,99.6
+62,26,Tony Pollard RB | TEN, +1,64.15, 47/83,99.6
+63,25,Zay Flowers WR | BAL, -2,65.91, 49/88,99.6
+64,26,George Pickens WR | DAL ,,67.10, 49/90,99.4
+65,27,Tetairoa McMillan WR | CAR  *, +4,69.35, 49/103,98.9
+66,28,Calvin Ridley WR | TEN , +1,70.15, 50/94,99.6
+67,29,Jameson Williams WR | DET, +1,72.20, 50/103,99.6
+68,27,Isiah Pacheco RB | KC , +9,73.91, 51/107,99.4
+69,8,Bo Nix QB | DEN , -3,74.93, 40/111,96.4
+70,28,Brian Robinson Jr. RB | WAS ,,75.05, 51/103,99.6
+71,30,Rashee Rice WR | KC , -6,75.53, 48/107,99.1
+72,6,Mark Andrews TE | BAL, +2,75.83, 51/115,99.2
+73,7,T.J. Hockenson TE | MIN, +3,76.78, 50/126,97.9
+74,31,Jakobi Meyers WR | LV , +4,78.61, 59/107,99.2
+75,29,Kaleb Johnson RB | PIT  *, -4,79.04, 56/112,98.9
+76,32,Jerry Jeudy WR | CLE , -1,79.44, 57/108,99.2
+77,33,Travis Hunter WR | JAC  *, -5,79.89, 55/115,98.9
+78,9,Kyler Murray QB | ARI , +1,80.42, 41/123,96.2
+79,8,David Njoku TE | CLE, +3,81.40, 57/121,96.6
+80,34,Deebo Samuel WR | WAS , +3,81.80, 59/110,99.4
+81,30,Tyrone Tracy Jr. RB | NYG , +7,82.04, 61/111,98.7
+82,35,Jaylen Waddle WR | MIA , -2,82.79, 60/116,97.9
+83,36,Chris Godwin WR | TB  *, -10,84.14, 59/130,97.9
+84,10,Dak Prescott QB | DAL  *, -3,85.02, 48/127,96.0
+85,37,Ricky Pearsall WR | SF , +13,89.38, 67/126,97.9
+86,38,Stefon Diggs WR | NE  *, -2,90.63, 63/125,98.1
+87,39,Cooper Kupp WR | SEA , -2,91.37, 68/126,97.7
+88,31,Jaylen Warren RB | PIT , +1,91.69, 68/127,97.7
+89,11,Jared Goff QB | DET, -2,92.40, 38/139,94.7
+90,1,Eagles DST | PHI , -4,93.22, 53/145,90.4
+91,32,Javonte Williams RB | DAL , +1,95.74, 68/133,96.2
+92,12,Brock Purdy QB | SF , -2,96.61, 46/140,95.5
+93,40,Chris Olave WR | NO , -2,98.15, 71/140,93.8
+94,9,Evan Engram TE | DEN , +3,99.22, 72/144,93.2
+95,41,Rome Odunze WR | CHI , -1,99.23, 72/140,94.5
+96,33,Travis Etienne RB | JAC ,,100.01, 74/141,95.5
+97,34,Zach Charbonnet RB | SEA , +5,101.84, 75/138,98.1
+98,35,J.K. Dobbins RB | DEN, +3,102.07, 76/135,96.8
+99,36,Jordan Mason RB | MIN *, +7,104.29, 77/141,94.0
+100,42,Jordan Addison WR | MIN , -5,105.32, 79/143,95.7
+101,43,Matthew Golden WR | GB  *, +8,106.86, 75/154,91.1
+102,37,Cam Skattebo RB | NYG  *, -9,106.89, 79/141,96.4
+103,44,Emeka Egbuka WR | TB  *, +16,107.14, 73/153,90.2
+104,38,Quinshon Judkins RB | CLE  *, -1,108.65, 73/150,92.3
+105,45,Jauan Jennings WR | SF , -1,110.90, 81/149,93.4
+106,10,Tyler Warren TE | IND  *, +9,111.05, 72/156,88.7
+107,39,Najee Harris RB | LAC , -8,111.05, 73/158,93.8
+108,1,Brandon Aubrey K | DAL,,111.36, 68/153,90.2
+109,2,Broncos DST | DEN , +1,111.68, 70/151,90.2
+110,13,Justin Fields QB | NYJ  *, -5,112.93, 63/154,90.8
+111,46,Khalil Shakir WR | BUF , -4,114.11, 81/159,90.6
+112,3,Ravens DST | BAL , +1,115.22, 69/166,90.2
+113,40,Rhamondre Stevenson RB | NE , -2,115.29, 87/157,92.8
+114,47,Darnell Mooney WR | ATL , +4,117.29, 84/162,90.2
+115,14,Justin Herbert QB | LAC , -1,117.47, 65/160,89.6
+116,11,Zach Ertz TE | WAS , +6,118.07, 71/177,86.8
+117,12,Tucker Kraft TE | GB,,118.82, 77/166,84.6
+118,48,Jayden Reed WR | GB , -6,118.94, 84/161,87.6
+119,49,Michael Pittman WR | IND , +6,120.19, 89/162,88.5
+120,13,Dallas Goedert TE | PHI , +9,120.30, 76/169,89.5
+121,41,Austin Ekeler RB | WAS *, +3,121.12, 89/165,90.0
+122,50,Keon Coleman WR | BUF , -2,121.93, 85/166,85.1
+123,42,Tank Bigsby RB | JAC , -2,122.69, 91/168,86.1
+124,15,Jordan Love QB | GB , -8,123.41, 67/168,85.9
+125,16,Caleb Williams QB | CHI , -2,124.28, 81/166,86.6
+126,4,Bills DST | BUF , +2,127.15, 84/170,88.5
+127,51,Christian Kirk WR | HOU  *, +7,128.42, 97/167,83.2
+128,17,C.J. Stroud QB | HOU , -1,129.03, 76/170,82.9
+129,43,Jaydon Blue RB | DAL  *, +4,130.79, 92/177,80.0
+130,14,Colston Loveland TE | CHI  *,,130.85, 89/181,72.9
+131,52,Josh Downs WR | IND , -5,131.90, 97/181,70.2
+132,18,Drake Maye QB | NE  *, +4,132.20, 87/173,76.5
+133,53,Brandon Aiyuk WR | SF , -33,132.42, 83/181,71.4
+134,44,Rachaad White RB | TB , -2,132.52, 98/168,85.5
+135,5,Steelers DST | PIT , +3,132.92, 93/171,88.5
+136,6,Vikings DST | MIN  *, +3,134.11, 88/184,84.7
+137,45,Nick Chubb RB | HOU , +9,134.91, 89/173,78.3
+138,46,Jerome Ford RB | CLE , +3,135.36, 99/177,79.1
+139,54,Rashod Bateman WR | BAL, +9,137.65, 93/184,71.8
+140,47,Bhayshul Tuten RB | JAC *, +4,137.74, 104/177,76.3
+141,48,Isaac Guerendo RB | SF , -10,138.40, 102/183,74.0
+142,15,Jake Ferguson TE | DAL ,,138.47, 89/177,70.4
+143,49,Tyjae Spears RB | TEN , -8,138.48, 108/184,74.0
+144,16,"Taysom Hill QB,TE | NO  *", +10,139.20, 68/201,51.6
+145,17,Dalton Kincaid TE | BUF, +4,140.47, 88/181,64.4
+146,19,Matthew Stafford QB | LAR , -6,141.17, 79/191,59.1
+147,55,Keenan Allen WR | LAC, +17,142.24, 103/186,66.9
+148,50,Braelon Allen RB | NYJ , +23,142.28, 100/193,63.7
+149,18,Kyle Pitts TE | ATL, +10,142.40, 91/186,74.4
+150,20,Tua Tagovailoa QB | MIA , -7,142.50, 83/191,59.9
+151,7,Texans DST | HOU , +10,142.89, 98/187,80.2
+152,8,Packers DST | GB , -7,142.98, 94/191,76.5
+153,51,Samaje Perine RB | CIN *, +9,143.54, 104/197,64.4
+154,21,J.J. McCarthy QB | MIN  *, -3,143.95, 92/187,63.5
+155,19,Darren Waller TE | MIA  *, +5,144.12, 85/207,56.7
+156,2,Matt Gay K | WAS *, +7,144.34, 92/198,84.0
+157,52,Trey Benson RB | ARI , -7,144.36, 107/191,56.1
+158,22,Trevor Lawrence QB | JAC  *, -6,145.01, 86/189,59.3
+159,56,Rashid Shaheed WR | NO , -2,145.08, 106/190,65.7
+160,20,Jonnu Smith TE | PIT , -23,147.51, 91/202,60.3
+161,3,Cameron Dicker K | LAC, -3,147.68, 104/192,83.8
+162,53,Ray Davis RB | BUF , -9,148.30, 117/191,63.5
+163,57,Jayden Higgins WR | HOU  *, +3,149.71, 111/197,47.1
+164,4,Jake Bates K | DET, +3,151.68, 104/192,78.3
+165,58,Wan'Dale Robinson WR | NYG  *, +23,151.92, 110/191,54.8
+166,5,Chase McLaughlin K | TB , +6,151.99, 109/195,86.6
+167,59,Adam Thielen WR | CAR, +25,152.12, 108/191,57.4
+168,60,Luther Burden III WR | CHI *, -12,152.64, 113/199,49.2
+169,54,Tyler Allgeier RB | ATL , +13,152.78, 116/198,53.3
+170,23,Michael Penix Jr. QB | ATL , -1,153.37, 93/198,46.0
+171,9,Chargers DST | LAC , +5,153.47, 110/193,63.3
+172,21,Hunter Henry TE | NE , -2,153.75, 96/199,49.9
+173,55,Roschon Johnson RB | CHI  *, -8,154.28, 111/197,55.6
+174,10,Cowboys DST | DAL  *, +9,154.83, 102/207,45.0
+175,56,Jaylen Wright RB | MIA  *, -7,155.07, 112/204,41.4
+176,61,Quentin Johnston WR | LAC , -21,155.46, 102/194,47.3
+177,11,Giants DST | NYG  *, +1,155.68, 93/205,38.2
+178,62,Marvin Mims WR | DEN  *, +12,155.77, 112/205,43.5
+179,6,Jason Sanders K | MIA *, -6,155.85, 102/196,73.1
+180,57,Jacory Croskey-Merritt RB | WAS  *, +35,156.02, 100/211,22.6
+181,24,Geno Smith QB | LV , +4,156.53, 89/202,31.8
+182,12,Chiefs DST | KC , +4,156.66, 109/196,65.5
+183,58,Dylan Sampson RB | CLE  *, +4,157.36, 111/197,45.2
+184,7,Tyler Bass K | BUF ,,157.77, 107/213,66.7
+185,13,Lions DST | DET , -10,157.82, 115/202,61.0
+186,14,49ers DST | SF , +23,157.91, 109/201,56.3
+187,59,Kendre Miller RB | NO , -13,158.40, 114/197,50.8
+188,25,Cameron Ward QB | TEN  *, -11,158.61, 90/208,29.0
+189,26,Bryce Young QB | CAR  *, +7,158.65, 87/202,29.6
+190,8,Jake Elliott K | PHI, -10,158.66, 108/205,64.6
+191,63,Tre Harris WR | LAC  *, -44,160.96, 116/207,22.0
+192,9,Evan McPherson K | CIN *, +19,161.14, 120/207,67.2
+193,10,Cam Little K | JAC *, +39,161.24, 87/213,33.9
+194,11,Harrison Butker K | KC *, -5,161.62, 114/206,65.5
+195,15,Seahawks DST | SEA , +5,162.39, 118/206,41.8
+196,22,Isaiah Likely TE | BAL  *, -15,162.61, 108/210,30.9
+197,12,Ka'imi Fairbairn K | HOU *, +11,162.97, 116/206,68.0
+198,13,Chris Boswell K | PIT, +16,163.05, 114/221,43.1
+199,64,Xavier Legette WR | CAR, +11,163.29, 122/205,38.8
+200,60,Rico Dowdle RB | CAR , -7,163.51, 117/200,40.5
+201,23,Brenton Strange TE | JAC *, +2,163.89, 114/216,33.5
+202,16,Jets DST | NYJ  *, +16,164.21, 116/215,41.6
+203,61,Raheem Mostert RB | LV , +2,164.30, 123/212,43.7
+204,24,Pat Freiermuth TE | PIT, +17,164.66, 110/216,28.4
+205,14,Younghoe Koo K | ATL, -6,164.98, 119/218,59.9
+206,65,Cedric Tillman WR | CLE , +6,165.03, 125/217,29.6
+207,66,Demario Douglas WR | NE , -10,165.22, 120/210,28.4
+208,67,Romeo Doubs WR | GB , -4,165.39, 124/204,35.2
+209,17,Commanders DST | WAS  *, -7,166.71, 125/209,31.6
+210,15,Wil Lutz K | DEN *, +9,167.18, 121/210,49.9
+211,68,Marquise Brown WR | KC , +6,168.71, 126/207,26.9
+212,62,Kareem Hunt RB | KC , -14,168.78, 116/222,24.3
+213,63,Will Shipley RB | PHI *, -6,169.04, 117/218,23.9
+214,16,Brandon McManus K | GB , -8,169.11, 115/216,48.8
+215,64,MarShawn Lloyd RB | GB , -2,169.83, 132/208,33.1
+216,65,Trevor Etienne RB | CAR  *, +14,171.25, 109/223,25.0
+217,25,Cade Otton TE | TB , +3,171.38, 126/221,25.0
+218,18,Bears DST | CHI , +7,171.98, 123/233,22.0
+219,17,Tyler Loop K | BAL  *,,172.52, 117/240,21.3
+220,18,Will Reichard K | MIN *, +8,174.08, 128/232,20.0
+221,19,Cardinals DST | ARI , +2,175.23, 132/225,28.6
+222,20,Rams DST | LAR  *, +4,175.45, 126/225,25.0
+223,69,Calvin Austin III WR | PIT , +6,177.43, 138/232,26.6
