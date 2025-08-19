@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useState } from "react";
 
 // Types
 type Player = {
@@ -15,11 +15,6 @@ type Player = {
   priorRound?: number; // last year's draft round for keeper cost
 };
 
-type TeamKeepers = {
-  teamName: string;
-  manager?: string;
-  players: string[]; // nameKeys
-};
 
 // Helpers
 function normalizeName(s: string): string {
@@ -113,7 +108,7 @@ function parseProjectionsCSV(text: string): Player[] {
     out.push({
       name: name.trim(),
       team: (row[iTeam]||"").trim(),
-      pos: pos as any,
+      pos: pos as "QB" | "RB" | "WR" | "TE" | "K" | "DST",
       adj: adjCalc || 0,
       nameKey: normalizeName(name)
     });
@@ -132,7 +127,7 @@ function parseADP(text: string): Record<string, { adpRank?: number; adpAvg?: num
   const out: Record<string, {adpRank?: number, adpAvg?: number}> = {};
   for (let r=1; r<rows.length; r++){
     const row = rows[r];
-    let raw = (row[iPlayer]||"").trim();
+    const raw = (row[iPlayer]||"").trim();
     // patterns like "*Nico Collins WR | HOU"
     const m = raw.match(/^\*?(.+?)\s+(WR|RB|QB|TE)\s*\|/i);
     const name = m ? m[1].trim() : raw.split(" $")[0].trim();
@@ -225,7 +220,7 @@ function simulateDraftOnce(
     .map(o=>o.i);
 
   // Position lists for best-available searches
-  const posLists: Record<string, number[]> = { QB:[], RB:[], WR:[], TE:[], K:[], DST:[] } as any;
+  const posLists: Record<string, number[]> = { QB:[], RB:[], WR:[], TE:[], K:[], DST:[] };
   for (const i of sortedIdx){
     const p = market[i];
     if (!posLists[p.pos]) posLists[p.pos] = [];
@@ -259,7 +254,7 @@ function simulateDraftOnce(
   }
 
   function need(pos: keyof typeof STARTER_NEEDS){
-    return (ourCounts[pos] || 0) < (STARTER_NEEDS as any)[pos];
+    return (ourCounts[pos] || 0) < STARTER_NEEDS[pos];
   }
 
   function addIdx(i?: number){ if (i===undefined) return; ourPickedIdx.push(i); taken[i]=true; const p=market[i]; ourCounts[p.pos]=(ourCounts[p.pos]||0)+1; }
@@ -470,12 +465,12 @@ export default function KeeperSimulator(){
           <div className="p-4 bg-white rounded-2xl shadow">
             <h2 className="font-semibold mb-2">2) Upload ADP (CSV)</h2>
             <input type="file" accept=".csv" onChange={e=>setAdpFile(e.target.files?.[0]||null)} className="mb-2"/>
-            <p className="text-xs text-slate-500">Parses the CBS format you shared (e.g., "*Nico Collins WR | HOU").</p>
+            <p className="text-xs text-slate-500">Parses the CBS format you shared (e.g., &quot;*Nico Collins WR | HOU&quot;).</p>
           </div>
           <div className="p-4 bg-white rounded-2xl shadow">
             <h2 className="font-semibold mb-2">3) Upload ECR (CSV)</h2>
             <input type="file" accept=".csv" onChange={e=>setEcrFile(e.target.files?.[0]||null)} className="mb-2"/>
-            <p className="text-xs text-slate-500">Parses "Top 200" style rows (e.g., "*Ja'Marr Chase WR | CIN").</p>
+            <p className="text-xs text-slate-500">Parses &quot;Top 200&quot; style rows (e.g., &quot;*Ja&apos;Marr Chase WR | CIN&quot;).</p>
           </div>
         </div>
 
