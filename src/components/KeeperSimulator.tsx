@@ -177,7 +177,7 @@ function dedupePlayers(players: Player[]): Player[] {
 }
 
 // Draft Simulation
-const STARTER_NEEDS = { QB:1, RB:2, WR:2, TE:1, FLEX:1, K:1, DST:1 } as const;
+const STARTER_NEEDS = { QB:1, RB:2, WR:2, TE:1, FLEX:3, K:1, DST:1 } as const;
 
 function assignRoundsWaterfall(youKeep: { nameKey:string; adj:number; pos:string; isYOY:boolean; baseRound:number }[]){
   const used = new Set<number>();
@@ -309,9 +309,11 @@ function simulateDraftOnce(
   total += takeTop("TE", 1);
   total += takeTop("RB", 2);
   total += takeTop("WR", 2);
-  // FLEX from remaining RB/WR/TE
-  const flex = Math.max( (pool.RB[0]||0), (pool.WR[0]||0), (pool.TE[0]||0) );
-  total += flex;
+  // FLEX from remaining RB/WR/TE (take best 3)
+  const flexOptions = [...pool.RB, ...pool.WR, ...pool.TE].sort((a,b)=>b-a);
+  for (let i = 0; i < 3 && i < flexOptions.length; i++) {
+    total += flexOptions[i];
+  }
   total += takeTop("K", 1);
   total += takeTop("DST", 1);
 
@@ -322,7 +324,7 @@ function simulateKeeperTrios(
   market: Player[],
   yourCandidates: { nameKey:string; name:string; pos:string; adj:number; isYOY:boolean; baseRound:number }[],
   settings: SimSettings,
-  iterations = 200
+  iterations = 50
 ){
   const results: { keepers: string[]; rounds: number[]; best: number }[] = [];
 
@@ -331,8 +333,18 @@ function simulateKeeperTrios(
     return assignRoundsWaterfall(m);
   }
 
-  const combos = combinations(yourCandidates, 3);
+  // Performance optimization: limit combinations to prevent browser freeze
+  const maxCombos = 100;
+  let comboCount = 0;
+  
+  // Sort candidates by AdjPoints to prioritize better players
+  const sortedCandidates = [...yourCandidates].sort((a,b) => b.adj - a.adj);
+  
+  const combos = combinations(sortedCandidates, 3);
   for (const trio of combos){
+    if (comboCount >= maxCombos) break; // Limit total combinations
+    comboCount++;
+    
     const assigned = assignedFor(trio);
     let best = -Infinity;
     for (let it=0; it<iterations; it++){
@@ -374,7 +386,7 @@ export default function KeeperSimulator(){
   const [chaos, setChaos] = useState(0.2);
   const [yourCandidates, setYourCandidates] = useState<string>(""); // comma/newline list ("Name | POS | Round") for your keeper eligibles
   const [leagueKeepers, setLeagueKeepers] = useState<string>(""); // comma/newline list of other teams' keepers ("Name")
-  const [iterations, setIterations] = useState(300);
+  const [iterations, setIterations] = useState(100);
   const [results, setResults] = useState<{keepers:string[]; rounds:number[]; best:number}[]|null>(null);
   const [players, setPlayers] = useState<Player[]|null>(null);
   const [busy, setBusy] = useState(false);
@@ -505,7 +517,7 @@ export default function KeeperSimulator(){
               <span className="tabular-nums">{chaos.toFixed(2)}</span>
             </label>
             <label className="flex items-center gap-2">Iterations:
-              <input type="number" className="border rounded px-2 py-1 w-24" value={iterations} onChange={e=>setIterations(Number(e.target.value)||200)} />
+              <input type="number" className="border rounded px-2 py-1 w-24" value={iterations} onChange={e=>setIterations(Number(e.target.value)||100)} />
             </label>
           </div>
           <button onClick={run} disabled={busy} className="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-60">{busy ? "Running..." : "Run Sim"}</button>
