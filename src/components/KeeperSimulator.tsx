@@ -213,37 +213,138 @@ function simulateDraftOnce(
   // Remove your keepers from pool
   yourKeepers.forEach(k=>{ const idx = byKey.get(k.nameKey); if (idx!==undefined) taken[idx] = true; });
 
-  // Pre-sort by marketRank, then AdjPoints
-  const sortedIdx = market
+  // Create two different sorting strategies:
+  // 1. For other teams: deterministic ADP+ECR average ranking
+  const otherTeamsSortedIdx = market
+    .map((p,i)=>({i, avgRank: ((p.adpRank ?? 999) + (p.ecrRank ?? 999)) / 2, adj: p.adj}))
+    .sort((a,b)=> (a.avgRank-b.avgRank) || (b.adj-a.adj))
+    .map(o=>o.i);
+
+  // 2. For your team: marketRank with chaos (existing logic)
+  const yourTeamSortedIdx = market
     .map((p,i)=>({i, mr: p.marketRank ?? 1e9, adj: p.adj}))
     .sort((a,b)=> (a.mr-b.mr) || (b.adj-a.adj))
     .map(o=>o.i);
 
-  // Position lists for best-available searches
+  // Position lists for best-available searches (for your team)
   const posLists: Record<string, number[]> = { QB:[], RB:[], WR:[], TE:[], K:[], DST:[] };
-  for (const i of sortedIdx){
+  for (const i of yourTeamSortedIdx){
     const p = market[i];
     if (!posLists[p.pos]) posLists[p.pos] = [];
     posLists[p.pos].push(i);
   }
 
+  // Track all teams' position needs for deterministic drafting
+  const allTeamCounts: Record<number, Record<string, number>> = {};
+  for (let t = 1; t <= teams; t++) {
+    allTeamCounts[t] = {QB:0,RB:0,WR:0,TE:0,K:0,DST:0};
+  }
+
   const ourCounts: Record<string, number> = {QB:0,RB:0,WR:0,TE:0,K:0,DST:0};
   const keepByPos: Record<string, number[]> = {QB:[],RB:[],WR:[],TE:[],K:[],DST:[]};
-  for (const k of yourKeepers) { keepByPos[k.pos]?.push(k.adj); ourCounts[k.pos]++; }
+  for (const k of yourKeepers) { 
+    keepByPos[k.pos]?.push(k.adj); 
+    ourCounts[k.pos]++; 
+    allTeamCounts[yourSlot][k.pos]++;
+  }
 
   const ourPickedIdx: number[] = [];
 
-  function nextMarketIdx(): number | undefined {
-    // Chaos = randomly bump within top window
+  // Your team's chaotic draft function (unchanged)
+  function nextMarketIdxForYou(): number | undefined {
     const window = Math.max(1, Math.floor(5 + chaos*25));
-    for (let tryDepth=0; tryDepth<sortedIdx.length; tryDepth++){
+    for (let tryDepth=0; tryDepth<yourTeamSortedIdx.length; tryDepth++){
       const j = tryDepth;
-      const pickIdx = sortedIdx[j + Math.floor(Math.random()*Math.min(window, sortedIdx.length-j))];
+      const pickIdx = yourTeamSortedIdx[j + Math.floor(Math.random()*Math.min(window, yourTeamSortedIdx.length-j))];
       if (pickIdx===undefined) break;
       if (!taken[pickIdx]) { taken[pickIdx] = true; return pickIdx; }
     }
-    // fallback strict
-    for (const i of sortedIdx){ if (!taken[i]) { taken[i]=true; return i; } }
+    for (const i of yourTeamSortedIdx){ if (!taken[i]) { taken[i]=true; return i; } }
+    return undefined;
+  }
+
+  // Other teams' deterministic draft function
+  function nextMarketIdxForOthers(team: number): number | undefined {
+    const teamCounts = allTeamCounts[team];
+    
+    // Priority drafting for other teams: QB->RB->WR->TE->FLEX->K/DST late
+    if (teamCounts.QB < 1) {
+      for (const i of otherTeamsSortedIdx) {
+        if (!taken[i] && market[i].pos === "QB") {
+          taken[i] = true; 
+          teamCounts.QB++; 
+          return i;
+        }
+      }
+    }
+    if (teamCounts.RB < 2) {
+      for (const i of otherTeamsSortedIdx) {
+        if (!taken[i] && market[i].pos === "RB") {
+          taken[i] = true; 
+          teamCounts.RB++; 
+          return i;
+        }
+      }
+    }
+    if (teamCounts.WR < 2) {
+      for (const i of otherTeamsSortedIdx) {
+        if (!taken[i] && market[i].pos === "WR") {
+          taken[i] = true; 
+          teamCounts.WR++; 
+          return i;
+        }
+      }
+    }
+    if (teamCounts.TE < 1) {
+      for (const i of otherTeamsSortedIdx) {
+        if (!taken[i] && market[i].pos === "TE") {
+          taken[i] = true; 
+          teamCounts.TE++; 
+          return i;
+        }
+      }
+    }
+    
+    // FLEX positions (RB/WR/TE) - need 3 total
+    const flexTaken = teamCounts.RB + teamCounts.WR + teamCounts.TE;
+    if (flexTaken < 11) { // 2RB + 2WR + 1TE + 3FLEX + bench = 11 total flex-eligible
+      for (const i of otherTeamsSortedIdx) {
+        if (!taken[i] && (market[i].pos === "RB" || market[i].pos === "WR" || market[i].pos === "TE")) {
+          taken[i] = true; 
+          teamCounts[market[i].pos]++; 
+          return i;
+        }
+      }
+    }
+    
+    // Late round K/DST
+    if (teamCounts.K < 1) {
+      for (const i of otherTeamsSortedIdx) {
+        if (!taken[i] && market[i].pos === "K") {
+          taken[i] = true; 
+          teamCounts.K++; 
+          return i;
+        }
+      }
+    }
+    if (teamCounts.DST < 1) {
+      for (const i of otherTeamsSortedIdx) {
+        if (!taken[i] && market[i].pos === "DST") {
+          taken[i] = true; 
+          teamCounts.DST++; 
+          return i;
+        }
+      }
+    }
+    
+    // Bench filler - best available
+    for (const i of otherTeamsSortedIdx) {
+      if (!taken[i]) {
+        taken[i] = true;
+        teamCounts[market[i].pos]++;
+        return i;
+      }
+    }
     return undefined;
   }
 
@@ -257,18 +358,26 @@ function simulateDraftOnce(
     return (ourCounts[pos] || 0) < STARTER_NEEDS[pos];
   }
 
-  function addIdx(i?: number){ if (i===undefined) return; ourPickedIdx.push(i); taken[i]=true; const p=market[i]; ourCounts[p.pos]=(ourCounts[p.pos]||0)+1; }
+  function addIdx(i?: number){ 
+    if (i===undefined) return; 
+    ourPickedIdx.push(i); 
+    taken[i]=true; 
+    const p=market[i]; 
+    ourCounts[p.pos]=(ourCounts[p.pos]||0)+1; 
+    allTeamCounts[yourSlot][p.pos]++;
+  }
 
   const totalPicks = teams * rounds;
   for (let overall=1; overall<=totalPicks; overall++){
     const r = Math.floor((overall-1)/teams) + 1;
     const pickInRound = ((overall-1) % teams) + 1;
-    const myTurn = (r % 2 === 1) ? (pickInRound === yourSlot) : (pickInRound === (teams - yourSlot + 1));
+    const team = (r % 2 === 1) ? pickInRound : (teams - pickInRound + 1);
+    const myTurn = team === yourSlot;
 
     if (myTurn && Object.values(assignedRounds).includes(r)) continue; // replaced by keeper
 
     if (myTurn){
-      // Value-prioritized: TE > RB > WR > FLEX > QB > K/DST late
+      // Your team: existing smart drafting logic
       if (need("TE")) { addIdx(bestAvail("TE")); continue; }
       if (need("RB")) { addIdx(bestAvail("RB")); continue; }
       if (need("WR")) { addIdx(bestAvail("WR")); continue; }
@@ -286,10 +395,11 @@ function simulateDraftOnce(
         if (need("K")) { addIdx(bestAvail("K")); continue; }
         if (need("DST")) { addIdx(bestAvail("DST")); continue; }
       }
-      // Bench filler (ignored for starters calc)
-      nextMarketIdx();
+      // Bench filler
+      nextMarketIdxForYou();
     } else {
-      nextMarketIdx();
+      // Other teams: deterministic drafting
+      nextMarketIdxForOthers(team);
     }
   }
 
@@ -386,6 +496,10 @@ export default function KeeperSimulator(){
   const [selectedYOYKeepers, setSelectedYOYKeepers] = useState<Player[]>([]);
   const [selectedLeagueKeepers, setSelectedLeagueKeepers] = useState<Player[]>([]);
   const [selectedCandidates, setSelectedCandidates] = useState<{player: Player, round: number}[]>([]);
+  
+  // Other teams' keeper search states
+  const [otherTeamSearch, setOtherTeamSearch] = useState("");
+  const [showOtherTeamSuggestions, setShowOtherTeamSuggestions] = useState(false);
   
   // Draft board states
   const [showDraftBoard, setShowDraftBoard] = useState(false);
@@ -509,6 +623,28 @@ export default function KeeperSimulator(){
   const getUniquePositions = () => {
     if (!players) return [];
     return [...new Set(players.map(p => p.pos))].sort();
+  };
+
+  // Get suggestions for other teams' keeper search
+  const getOtherTeamSuggestions = () => {
+    if (!players || !otherTeamSearch || otherTeamSearch.length < 2) return [];
+    return players
+      .filter(player => {
+        const matchesSearch = player.name.toLowerCase().includes(otherTeamSearch.toLowerCase());
+        const notAlreadySelected = !selectedLeagueKeepers.some(selected => selected.nameKey === player.nameKey);
+        const notYourKeeper = !selectedCandidates.some(c => c.player.nameKey === player.nameKey);
+        const notYOY = !selectedYOYKeepers.some(yoy => yoy.nameKey === player.nameKey);
+        return matchesSearch && notAlreadySelected && notYourKeeper && notYOY;
+      })
+      .slice(0, 10) // Limit to 10 suggestions for performance
+      .sort((a, b) => {
+        // Sort by how early the search term appears in the name
+        const aIndex = a.name.toLowerCase().indexOf(otherTeamSearch.toLowerCase());
+        const bIndex = b.name.toLowerCase().indexOf(otherTeamSearch.toLowerCase());
+        if (aIndex !== bIndex) return aIndex - bIndex;
+        // Then by name alphabetically
+        return a.name.localeCompare(b.name);
+      });
   };
 
   function parseYourCandidates(pool: Player[]): { nameKey:string; name:string; pos:string; adj:number; isYOY:boolean; baseRound:number }[] {
@@ -744,22 +880,71 @@ export default function KeeperSimulator(){
           
           <div className="p-4 bg-white rounded-2xl shadow">
             <h2 className="font-semibold mb-2">2) Other Teams&apos; Keepers ({selectedLeagueKeepers.length})</h2>
+            
+            {/* Autocomplete Search */}
+            <div className="relative mb-3">
+              <input
+                type="text"
+                placeholder="Type player name to add keeper..."
+                value={otherTeamSearch}
+                onChange={(e) => {
+                  setOtherTeamSearch(e.target.value);
+                  setShowOtherTeamSuggestions(e.target.value.length >= 2);
+                }}
+                onFocus={() => setShowOtherTeamSuggestions(otherTeamSearch.length >= 2)}
+                onBlur={() => {
+                  // Delay hiding to allow clicking suggestions
+                  setTimeout(() => setShowOtherTeamSuggestions(false), 200);
+                }}
+                className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+              />
+              
+              {/* Suggestions Dropdown */}
+              {showOtherTeamSuggestions && (
+                <div className="absolute z-10 w-full mt-1 bg-white border rounded-lg shadow-lg max-h-48 overflow-y-auto">
+                  {getOtherTeamSuggestions().length > 0 ? (
+                    getOtherTeamSuggestions().map(player => (
+                      <button
+                        key={player.nameKey}
+                        onClick={() => {
+                          setSelectedLeagueKeepers(prev => [...prev, player]);
+                          setOtherTeamSearch("");
+                          setShowOtherTeamSuggestions(false);
+                        }}
+                        className="w-full text-left px-3 py-2 hover:bg-gray-100 border-b last:border-b-0"
+                      >
+                        <div className="font-medium text-sm">{player.name}</div>
+                        <div className="text-xs text-gray-500">{player.pos} | {player.team} | {player.adj.toFixed(1)}pts</div>
+                      </button>
+                    ))
+                  ) : (
+                    <div className="px-3 py-2 text-sm text-gray-500">
+                      No players found matching &quot;{otherTeamSearch}&quot;
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Selected Keepers */}
             <div className="space-y-2 mb-3">
               {selectedLeagueKeepers.map(player => (
                 <div key={player.nameKey} className="flex items-center justify-between bg-red-50 p-2 rounded">
                   <div className="text-sm">
                     <span className="font-medium">{player.name}</span>
-                    <span className="text-gray-500 ml-2">{player.pos}</span>
+                    <span className="text-gray-500 ml-2">{player.pos} | {player.team} | {player.adj.toFixed(1)}pts</span>
                   </div>
                   <button
                     onClick={() => setSelectedLeagueKeepers(prev => prev.filter(p => p.nameKey !== player.nameKey))}
-                    className="text-red-500 hover:text-red-700 text-sm"
+                    className="text-red-500 hover:text-red-700 text-sm font-bold"
+                    title="Remove keeper"
                   >
                     ×
                   </button>
                 </div>
               ))}
             </div>
+            
             <textarea 
               value={leagueKeepers} 
               onChange={e=>setLeagueKeepers(e.target.value)} 
