@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 
 // Types
 type Player = {
@@ -376,9 +376,20 @@ function* combinations<T>(arr: T[], k: number){
 
 // Main Component
 export default function KeeperSimulator(){
-  const [projFile, setProjFile] = useState<File|null>(null);
-  const [adpFile, setAdpFile] = useState<File|null>(null);
-  const [ecrFile, setEcrFile] = useState<File|null>(null);
+  const [dataLoaded, setDataLoaded] = useState(false);
+  const [dataError, setDataError] = useState<string|null>(null);
+  
+  // Search and filter states
+  const [searchTerm, setSearchTerm] = useState("");
+  const [positionFilter, setPositionFilter] = useState<string>("ALL");
+  const [teamFilter, setTeamFilter] = useState<string>("ALL");
+  const [selectedYOYKeepers, setSelectedYOYKeepers] = useState<Player[]>([]);
+  const [selectedLeagueKeepers, setSelectedLeagueKeepers] = useState<Player[]>([]);
+  const [selectedCandidates, setSelectedCandidates] = useState<{player: Player, round: number}[]>([]);
+  
+  // Draft board states
+  const [showDraftBoard, setShowDraftBoard] = useState(false);
+  const [teamKeepers, setTeamKeepers] = useState<Record<number, Player[]>>({}); // teamSlot -> Player[]
   const [keepersYOY, setKeepersYOY] = useState<string>(""); // comma or newline list of last-year keepers
   const [yourSlot, setYourSlot] = useState(9);
   const [teams, setTeams] = useState(10);
@@ -391,37 +402,95 @@ export default function KeeperSimulator(){
   const [players, setPlayers] = useState<Player[]|null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function readFile(f: File| null){ if(!f) return ""; const t = await f.text(); return t; }
-
-  async function buildMarket(){
-    const projText = await readFile(projFile);
-    if (!projText) throw new Error("Upload projections CSV.");
-    let base = parseProjectionsCSV(projText);
-
-    // ADP/ECR merge
-    const adp = adpFile ? parseADP(await readFile(adpFile)) : {};
-    const ecr = ecrFile ? parseECR(await readFile(ecrFile)) : {};
-    base = base.map(p=>{
-      const a = adp[p.nameKey] || {}; const e = ecr[p.nameKey] || {};
-      const adpRank = a.adpRank; const ecrRank = e.ecrRank;
-      const marketRank = Math.min(adpRank ?? 1e9, ecrRank ?? 1e9);
-      return { ...p, adpRank, ecrRank, marketRank } as Player;
-    });
-
-    // Exclude league keepers already locked (by name only)
-    const lk = new Set(leagueKeepers.split(/\n|,/).map(s=>normalizeName(s.trim())).filter(Boolean));
-    let pool = base.filter(p=> !lk.has(p.nameKey));
-
-    // Dedupe by best market rank
-    pool = dedupePlayers(pool);
-    setPlayers(pool);
-    return pool;
+  async function loadCSVFile(filename: string): Promise<string> {
+    const response = await fetch(`/${filename}`);
+    if (!response.ok) throw new Error(`Failed to load ${filename}`);
+    return response.text();
   }
 
+  const buildMarket = useCallback(async () => {
+    try {
+      const projText = await loadCSVFile('projections_calibrated.csv');
+      let base = parseProjectionsCSV(projText);
+
+      // ADP/ECR merge
+      const adp = parseADP(await loadCSVFile('cbs_adp.csv'));
+      const ecr = parseECR(await loadCSVFile('cbs_ecr_top200.csv'));
+      base = base.map(p=>{
+        const a = adp[p.nameKey] || {}; const e = ecr[p.nameKey] || {};
+        const adpRank = a.adpRank; const ecrRank = e.ecrRank;
+        const marketRank = Math.min(adpRank ?? 1e9, ecrRank ?? 1e9);
+        return { ...p, adpRank, ecrRank, marketRank } as Player;
+      });
+
+      // Exclude league keepers already locked (from both UI and text input)
+      const textKeepers = leagueKeepers.split(/\n|,/).map(s=>normalizeName(s.trim())).filter(Boolean);
+      const selectedKeepers = selectedLeagueKeepers.map(p => p.nameKey);
+      const lk = new Set([...textKeepers, ...selectedKeepers]);
+      let pool = base.filter(p=> !lk.has(p.nameKey));
+
+      // Dedupe by best market rank
+      pool = dedupePlayers(pool);
+      setPlayers(pool);
+      setDataLoaded(true);
+      setDataError(null);
+      return pool;
+    } catch (error) {
+      const errorMsg = error instanceof Error ? error.message : 'Failed to load data';
+      setDataError(errorMsg);
+      throw new Error(errorMsg);
+    }
+  }, [leagueKeepers, selectedLeagueKeepers]);
+
+  // Auto-load CBS data on mount
+  useEffect(() => {
+    buildMarket().catch(err => {
+      console.error('Failed to auto-load CBS data:', err);
+      setDataError(err.message);
+    });
+  }, [buildMarket]); // Reload when league keepers change
+
+  // Filter players based on search and filters
+  const getFilteredPlayers = () => {
+    if (!players) return [];
+    return players.filter(player => {
+      const matchesSearch = player.name.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesPosition = positionFilter === "ALL" || player.pos === positionFilter;
+      const matchesTeam = teamFilter === "ALL" || player.team === teamFilter;
+      const notSelected = ![...selectedYOYKeepers, ...selectedLeagueKeepers, ...selectedCandidates.map(c => c.player)]
+        .some(selected => selected.nameKey === player.nameKey);
+      return matchesSearch && matchesPosition && matchesTeam && notSelected;
+    }).slice(0, 50); // Limit to 50 results for performance
+  };
+
+  // Get unique teams and positions for filters
+  const getUniqueTeams = () => {
+    if (!players) return [];
+    return [...new Set(players.map(p => p.team).filter(Boolean))].sort();
+  };
+
+  const getUniquePositions = () => {
+    if (!players) return [];
+    return [...new Set(players.map(p => p.pos))].sort();
+  };
+
   function parseYourCandidates(pool: Player[]): { nameKey:string; name:string; pos:string; adj:number; isYOY:boolean; baseRound:number }[] {
+    // Use selected players from new UI, fallback to old text input for compatibility
+    if (selectedCandidates.length > 0) {
+      const yoySet = new Set(selectedYOYKeepers.map(p => p.nameKey));
+      return selectedCandidates.map(({player, round}) => ({
+        nameKey: player.nameKey,
+        name: player.name,
+        pos: player.pos,
+        adj: player.adj,
+        isYOY: yoySet.has(player.nameKey),
+        baseRound: yoySet.has(player.nameKey) ? 1 : round
+      }));
+    }
+
+    // Fallback to old text parsing for backward compatibility
     const yoySet = new Set(keepersYOY.split(/\n|,/).map(s=>normalizeName(s.trim())).filter(Boolean));
     const lines = yourCandidates.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
-    // Format: "Name | POS | Round" OR just "Name" (we'll infer POS and set Round=22)
     const out: { nameKey:string; name:string; pos:string; adj:number; isYOY:boolean; baseRound:number }[] = [];
     const byKey = new Map(pool.map(p=>[p.nameKey,p] as const));
     for (const raw of lines){
@@ -466,42 +535,234 @@ export default function KeeperSimulator(){
     <div className="min-h-screen bg-slate-50 text-slate-900 p-6">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-3xl font-bold mb-2">Fantasy Keeper Simulator</h1>
-        <p className="text-sm text-slate-600 mb-6">Upload projections + ADP/ECR, enter keepers, and run a Monte Carlo draft sim with YOY waterfall + position-aware picks. All local in your browser.</p>
-
-        <div className="grid md:grid-cols-3 gap-4 mb-6">
-          <div className="p-4 bg-white rounded-2xl shadow">
-            <h2 className="font-semibold mb-2">1) Upload Projections (CSV)</h2>
-            <input type="file" accept=".csv" onChange={e=>setProjFile(e.target.files?.[0]||null)} className="mb-2"/>
-            <p className="text-xs text-slate-500">Expected columns: <code>Player, Team, Position, AdjPoints</code>. If AdjPoints absent, a simple PPR-ish fallback is used.</p>
-          </div>
-          <div className="p-4 bg-white rounded-2xl shadow">
-            <h2 className="font-semibold mb-2">2) Upload ADP (CSV)</h2>
-            <input type="file" accept=".csv" onChange={e=>setAdpFile(e.target.files?.[0]||null)} className="mb-2"/>
-            <p className="text-xs text-slate-500">Parses the CBS format you shared (e.g., &quot;*Nico Collins WR | HOU&quot;).</p>
-          </div>
-          <div className="p-4 bg-white rounded-2xl shadow">
-            <h2 className="font-semibold mb-2">3) Upload ECR (CSV)</h2>
-            <input type="file" accept=".csv" onChange={e=>setEcrFile(e.target.files?.[0]||null)} className="mb-2"/>
-            <p className="text-xs text-slate-500">Parses &quot;Top 200&quot; style rows (e.g., &quot;*Ja&apos;Marr Chase WR | CIN&quot;).</p>
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-4 mb-6">
-          <div className="p-4 bg-white rounded-2xl shadow">
-            <h2 className="font-semibold mb-2">4) Prior-Year Keepers (YOY waterfall)</h2>
-            <textarea value={keepersYOY} onChange={e=>setKeepersYOY(e.target.value)} className="w-full h-24 text-sm border rounded-lg p-2" placeholder={'Paste names kept LAST YEAR (one per line)\nExample:\nJa&apos;Marr Chase\nTrey McBride\nKyren Williams'} />
-            <p className="text-xs text-slate-500 mt-1">Anyone listed here, if you keep them again, will auto-consume Round 1, then Round 2, etc.</p>
-          </div>
-          <div className="p-4 bg-white rounded-2xl shadow">
-            <h2 className="font-semibold mb-2">5) Other Teams&apos; Keepers (exclude from pool)</h2>
-            <textarea value={leagueKeepers} onChange={e=>setLeagueKeepers(e.target.value)} className="w-full h-24 text-sm border rounded-lg p-2" placeholder={'Paste all other teams&apos; keepers as they lock in (one per line).\nThese players are removed from the draft pool.'} />
-            <p className="text-xs text-slate-500 mt-1">You can update this live and re-run.</p>
-          </div>
-        </div>
+        <p className="text-sm text-slate-600 mb-6">CBS league optimizer with auto-loaded projections, ADP, and ECR data. Configure keepers and run Monte Carlo draft simulation with waterfall logic.</p>
 
         <div className="p-4 bg-white rounded-2xl shadow mb-6">
-          <h2 className="font-semibold mb-2">6) Your Keeper Candidates</h2>
-          <textarea value={yourCandidates} onChange={e=>setYourCandidates(e.target.value)} className="w-full h-28 text-sm border rounded-lg p-2" placeholder={'One per line. Use "Name | POS | Round" (round = last year draft round); POS in {QB,RB,WR,TE}.\nExamples:\nJa\'Marr Chase | WR | 1\nBrian Thomas Jr. | WR | 8\nNico Collins | WR | 4\nChase Brown | RB | 9\nTrey McBride | TE | 1'} />
+          <h2 className="font-semibold mb-2">📊 CBS Data Status</h2>
+          {dataError ? (
+            <div className="flex items-center gap-2 text-red-600">
+              <span>❌</span>
+              <span>Error loading data: {dataError}</span>
+              <button 
+                onClick={() => buildMarket().catch(err => setDataError(err.message))}
+                className="ml-2 px-2 py-1 text-xs bg-red-100 hover:bg-red-200 rounded"
+              >
+                Retry
+              </button>
+            </div>
+          ) : dataLoaded ? (
+            <div className="flex items-center gap-2 text-green-600">
+              <span>✅</span>
+              <span>CBS data loaded successfully ({players?.length || 0} players)</span>
+              <button 
+                onClick={() => buildMarket()}
+                className="ml-2 px-2 py-1 text-xs bg-green-100 hover:bg-green-200 rounded"
+              >
+                Refresh
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 text-blue-600">
+              <span>⏳</span>
+              <span>Loading CBS projections, ADP, and ECR data...</span>
+            </div>
+          )}
+          <p className="text-xs text-slate-500 mt-2">Auto-loads: projections_calibrated.csv, cbs_adp.csv, cbs_ecr_top200.csv</p>
+        </div>
+
+        {/* Player Search & Filters */}
+        <div className="p-4 bg-white rounded-2xl shadow mb-6">
+          <h2 className="font-semibold mb-4">🔍 Player Search & Selection</h2>
+          
+          <div className="grid md:grid-cols-4 gap-4 mb-4">
+            <div>
+              <label className="block text-sm font-medium mb-2">Search Players</label>
+              <input
+                type="text"
+                placeholder="Type player name..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Position</label>
+              <select
+                value={positionFilter}
+                onChange={(e) => setPositionFilter(e.target.value)}
+                className="w-full px-3 py-2 border rounded-lg"
+              >
+                <option value="ALL">All Positions</option>
+                {getUniquePositions().map(pos => (
+                  <option key={pos} value={pos}>{pos}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Team</label>
+              <select
+                value={teamFilter}
+                onChange={(e) => setTeamFilter(e.target.value)}
+                className="w-full px-3 py-2 border rounded-lg"
+              >
+                <option value="ALL">All Teams</option>
+                {getUniqueTeams().map(team => (
+                  <option key={team} value={team}>{team}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Quick Actions</label>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => {setSearchTerm(""); setPositionFilter("ALL"); setTeamFilter("ALL");}}
+                  className="px-3 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded-lg"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Available Players Grid */}
+          {dataLoaded && searchTerm && (
+            <div className="border rounded-lg p-4 bg-gray-50">
+              <h3 className="font-medium mb-3">Available Players ({getFilteredPlayers().length} found)</h3>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-2 max-h-64 overflow-y-auto">
+                {getFilteredPlayers().map(player => (
+                  <div key={player.nameKey} className="flex items-center justify-between bg-white p-2 rounded border">
+                    <div className="flex-1">
+                      <div className="font-medium text-sm">{player.name}</div>
+                      <div className="text-xs text-gray-500">{player.pos} | {player.team} | {player.adj.toFixed(1)}pts</div>
+                    </div>
+                    <div className="flex gap-1">
+                      <button
+                        onClick={() => setSelectedYOYKeepers(prev => 
+                          prev.some(p => p.nameKey === player.nameKey) ? prev : [...prev, player]
+                        )}
+                        className="px-2 py-1 text-xs bg-yellow-100 hover:bg-yellow-200 rounded"
+                        title="Add as Prior Year Keeper"
+                      >
+                        YOY
+                      </button>
+                      <button
+                        onClick={() => setSelectedLeagueKeepers(prev => 
+                          prev.some(p => p.nameKey === player.nameKey) ? prev : [...prev, player]
+                        )}
+                        className="px-2 py-1 text-xs bg-red-100 hover:bg-red-200 rounded"
+                        title="Add as Other Team Keeper"
+                      >
+                        Other
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (selectedCandidates.some(c => c.player.nameKey === player.nameKey)) return;
+                          const round = prompt(`Draft round for ${player.name} (1-22):`, "22");
+                          const roundNum = parseInt(round || "22");
+                          if (roundNum >= 1 && roundNum <= 22) {
+                            setSelectedCandidates(prev => [...prev, {player, round: roundNum}]);
+                          }
+                        }}
+                        className="px-2 py-1 text-xs bg-blue-100 hover:bg-blue-200 rounded"
+                        title="Add as Keeper Candidate"
+                      >
+                        Keep
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Selected Keepers Display */}
+        <div className="grid md:grid-cols-3 gap-4 mb-6">
+          <div className="p-4 bg-white rounded-2xl shadow">
+            <h2 className="font-semibold mb-2">1) Prior-Year Keepers ({selectedYOYKeepers.length})</h2>
+            <div className="space-y-2 mb-3">
+              {selectedYOYKeepers.map(player => (
+                <div key={player.nameKey} className="flex items-center justify-between bg-yellow-50 p-2 rounded">
+                  <div className="text-sm">
+                    <span className="font-medium">{player.name}</span>
+                    <span className="text-gray-500 ml-2">{player.pos} | {player.adj.toFixed(1)}pts</span>
+                  </div>
+                  <button
+                    onClick={() => setSelectedYOYKeepers(prev => prev.filter(p => p.nameKey !== player.nameKey))}
+                    className="text-red-500 hover:text-red-700 text-sm"
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+            <textarea 
+              value={keepersYOY} 
+              onChange={e=>setKeepersYOY(e.target.value)} 
+              className="w-full h-16 text-xs border rounded p-2" 
+              placeholder="Legacy text input (optional)"
+            />
+            <p className="text-xs text-slate-500 mt-1">Auto-consume Rounds 1, 2, 3...</p>
+          </div>
+          
+          <div className="p-4 bg-white rounded-2xl shadow">
+            <h2 className="font-semibold mb-2">2) Other Teams&apos; Keepers ({selectedLeagueKeepers.length})</h2>
+            <div className="space-y-2 mb-3">
+              {selectedLeagueKeepers.map(player => (
+                <div key={player.nameKey} className="flex items-center justify-between bg-red-50 p-2 rounded">
+                  <div className="text-sm">
+                    <span className="font-medium">{player.name}</span>
+                    <span className="text-gray-500 ml-2">{player.pos}</span>
+                  </div>
+                  <button
+                    onClick={() => setSelectedLeagueKeepers(prev => prev.filter(p => p.nameKey !== player.nameKey))}
+                    className="text-red-500 hover:text-red-700 text-sm"
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+            <textarea 
+              value={leagueKeepers} 
+              onChange={e=>setLeagueKeepers(e.target.value)} 
+              className="w-full h-16 text-xs border rounded p-2" 
+              placeholder="Legacy text input (optional)"
+            />
+            <p className="text-xs text-slate-500 mt-1">Excluded from draft pool</p>
+          </div>
+          
+          <div className="p-4 bg-white rounded-2xl shadow">
+            <h2 className="font-semibold mb-2">3) Your Keeper Candidates ({selectedCandidates.length})</h2>
+            <div className="space-y-2 mb-3">
+              {selectedCandidates.map(({player, round}) => (
+                <div key={player.nameKey} className="flex items-center justify-between bg-blue-50 p-2 rounded">
+                  <div className="text-sm">
+                    <span className="font-medium">{player.name}</span>
+                    <span className="text-gray-500 ml-2">R{round} | {player.pos}</span>
+                  </div>
+                  <button
+                    onClick={() => setSelectedCandidates(prev => prev.filter(c => c.player.nameKey !== player.nameKey))}
+                    className="text-red-500 hover:text-red-700 text-sm"
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+            <textarea 
+              value={yourCandidates} 
+              onChange={e=>setYourCandidates(e.target.value)} 
+              className="w-full h-16 text-xs border rounded p-2" 
+              placeholder="Legacy text input (optional)"
+            />
+            <p className="text-xs text-slate-500 mt-1">Simulation candidates</p>
+          </div>
+        </div>
+
+        {/* League Configuration */}
+        <div className="p-4 bg-white rounded-2xl shadow mb-6">
+          <h2 className="font-semibold mb-4">⚙️ League Configuration</h2>
           <div className="grid sm:grid-cols-4 gap-3 mt-3 text-sm">
             <label className="flex items-center gap-2">Your slot:
               <input type="number" className="border rounded px-2 py-1 w-20" value={yourSlot} onChange={e=>setYourSlot(Number(e.target.value)||9)} />
@@ -520,8 +781,109 @@ export default function KeeperSimulator(){
               <input type="number" className="border rounded px-2 py-1 w-24" value={iterations} onChange={e=>setIterations(Number(e.target.value)||100)} />
             </label>
           </div>
-          <button onClick={run} disabled={busy} className="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-60">{busy ? "Running..." : "Run Sim"}</button>
+          <div className="flex gap-3 mt-4">
+            <button onClick={run} disabled={busy} className="px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-60">
+              {busy ? "Running..." : "Run Sim"}
+            </button>
+            <button 
+              onClick={() => setShowDraftBoard(!showDraftBoard)} 
+              className="px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700"
+            >
+              {showDraftBoard ? "Hide Draft Board" : "Show Draft Board"}
+            </button>
+          </div>
         </div>
+
+        {/* 10-Team Draft Board */}
+        {showDraftBoard && dataLoaded && (
+          <div className="p-4 bg-white rounded-2xl shadow mb-6">
+            <h2 className="font-semibold mb-4">🏈 10-Team Draft Board</h2>
+            <div className="grid grid-cols-10 gap-2 mb-4">
+              {Array.from({length: 10}, (_, i) => i + 1).map(teamSlot => (
+                <div key={teamSlot} className={`border-2 rounded-lg p-3 ${teamSlot === yourSlot ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}`}>
+                  <div className="text-center font-medium text-sm mb-2">
+                    Team {teamSlot}
+                    {teamSlot === yourSlot && <span className="text-blue-600 block text-xs">YOU</span>}
+                  </div>
+                  
+                  {/* Team's Keepers */}
+                  <div className="space-y-1">
+                    {teamSlot === yourSlot ? (
+                      // Your team shows selected candidates
+                      selectedCandidates.map(({player, round}) => (
+                        <div key={player.nameKey} className="bg-blue-100 p-1 rounded text-xs">
+                          <div className="font-medium">{player.name}</div>
+                          <div className="text-gray-600">{player.pos} | R{round}</div>
+                        </div>
+                      ))
+                    ) : (
+                      // Other teams show assigned keepers
+                      (teamKeepers[teamSlot] || []).map(player => (
+                        <div key={player.nameKey} className="bg-gray-100 p-1 rounded text-xs">
+                          <div className="font-medium">{player.name}</div>
+                          <div className="text-gray-600">{player.pos}</div>
+                        </div>
+                      ))
+                    )}
+                    
+                    {/* Add Keeper Button for Other Teams */}
+                    {teamSlot !== yourSlot && (
+                      <div className="mt-2">
+                        <select 
+                          value=""
+                          onChange={(e) => {
+                            if (!e.target.value) return;
+                            const player = players?.find(p => p.nameKey === e.target.value);
+                            if (player) {
+                              setTeamKeepers(prev => ({
+                                ...prev,
+                                [teamSlot]: [...(prev[teamSlot] || []), player]
+                              }));
+                              // Also add to selectedLeagueKeepers to remove from pool
+                              setSelectedLeagueKeepers(prev => 
+                                prev.some(p => p.nameKey === player.nameKey) ? prev : [...prev, player]
+                              );
+                            }
+                            e.target.value = "";
+                          }}
+                          className="w-full text-xs border rounded p-1"
+                        >
+                          <option value="">Add keeper...</option>
+                          {getFilteredPlayers().slice(0, 20).map(player => (
+                            <option key={player.nameKey} value={player.nameKey}>
+                              {player.name} ({player.pos})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+                  </div>
+                  
+                  {/* Clear Team Button */}
+                  {teamSlot !== yourSlot && teamKeepers[teamSlot]?.length > 0 && (
+                    <button 
+                      onClick={() => {
+                        const teamPlayers = teamKeepers[teamSlot] || [];
+                        setTeamKeepers(prev => ({...prev, [teamSlot]: []}));
+                        // Remove from selectedLeagueKeepers
+                        setSelectedLeagueKeepers(prev => 
+                          prev.filter(p => !teamPlayers.some(tp => tp.nameKey === p.nameKey))
+                        );
+                      }}
+                      className="mt-2 w-full text-xs bg-red-100 hover:bg-red-200 rounded p-1"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-gray-500">
+              Your team (Team {yourSlot}) shows your keeper candidates. 
+              Use dropdowns to assign keepers to other teams - they&apos;ll be excluded from the draft pool.
+            </p>
+          </div>
+        )}
 
         {players && (
           <div className="p-4 bg-white rounded-2xl shadow mb-6">
