@@ -56,7 +56,7 @@ function csvToRows(text: string): string[][] {
   return rows.filter(r => r.some(v => v.trim() !== ""));
 }
 
-function asNum(x: any): number | undefined {
+function asNum(x: unknown): number | undefined {
   if (x === undefined || x === null) return undefined;
   const s = String(x).replace(/,/g, "").trim();
   const v = Number(s);
@@ -477,12 +477,12 @@ export default function KeeperSimulator(){
         <div className="grid md:grid-cols-2 gap-4 mb-6">
           <div className="p-4 bg-white rounded-2xl shadow">
             <h2 className="font-semibold mb-2">4) Prior-Year Keepers (YOY waterfall)</h2>
-            <textarea value={keepersYOY} onChange={e=>setKeepersYOY(e.target.value)} className="w-full h-24 text-sm border rounded-lg p-2" placeholder={'Paste names kept LAST YEAR (one per line)\nExample:\nJa\'Marr Chase\nTrey McBride\nKyren Williams'} />
+            <textarea value={keepersYOY} onChange={e=>setKeepersYOY(e.target.value)} className="w-full h-24 text-sm border rounded-lg p-2" placeholder={'Paste names kept LAST YEAR (one per line)\nExample:\nJa&apos;Marr Chase\nTrey McBride\nKyren Williams'} />
             <p className="text-xs text-slate-500 mt-1">Anyone listed here, if you keep them again, will auto-consume Round 1, then Round 2, etc.</p>
           </div>
           <div className="p-4 bg-white rounded-2xl shadow">
-            <h2 className="font-semibold mb-2">5) Other Teams' Keepers (exclude from pool)</h2>
-            <textarea value={leagueKeepers} onChange={e=>setLeagueKeepers(e.target.value)} className="w-full h-24 text-sm border rounded-lg p-2" placeholder={'Paste all other teams\' keepers as they lock in (one per line).\nThese players are removed from the draft pool.'} />
+            <h2 className="font-semibold mb-2">5) Other Teams&apos; Keepers (exclude from pool)</h2>
+            <textarea value={leagueKeepers} onChange={e=>setLeagueKeepers(e.target.value)} className="w-full h-24 text-sm border rounded-lg p-2" placeholder={'Paste all other teams&apos; keepers as they lock in (one per line).\nThese players are removed from the draft pool.'} />
             <p className="text-xs text-slate-500 mt-1">You can update this live and re-run.</p>
           </div>
         </div>
