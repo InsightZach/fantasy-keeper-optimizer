@@ -389,7 +389,7 @@ export default function KeeperSimulator(){
   
   // Draft board states
   const [showDraftBoard, setShowDraftBoard] = useState(false);
-  const [teamKeepers, setTeamKeepers] = useState<Record<number, Player[]>>({}); // teamSlot -> Player[]
+  const [draftPicks, setDraftPicks] = useState<Record<string, Player>>({}); // "round-pick" -> Player
   const [keepersYOY, setKeepersYOY] = useState<string>(""); // comma or newline list of last-year keepers
   const [yourSlot, setYourSlot] = useState(9);
   const [teams, setTeams] = useState(10);
@@ -449,6 +449,43 @@ export default function KeeperSimulator(){
       setDataError(err.message);
     });
   }, [buildMarket]); // Reload when league keepers change
+
+  // Snake draft helper functions
+  const getTeamForPick = (round: number, pick: number) => {
+    // Round 1: 1,2,3,4,5,6,7,8,9,10
+    // Round 2: 10,9,8,7,6,5,4,3,2,1  
+    // Round 3: 1,2,3,4,5,6,7,8,9,10
+    // etc.
+    if (round % 2 === 1) {
+      // Odd rounds go forward
+      return pick;
+    } else {
+      // Even rounds go backward
+      return teams - pick + 1;
+    }
+  };
+
+
+  const isKeeperSlot = (round: number, team: number) => {
+    // Only handle your team's keepers for now
+    if (team !== yourSlot) return false;
+    
+    // Check if you have keepers that would consume this round
+    const yoyKeepers = selectedYOYKeepers.filter(p => 
+      selectedCandidates.some(c => c.player.nameKey === p.nameKey)
+    );
+    const nonYoyKeepers = selectedCandidates.filter(c => 
+      !selectedYOYKeepers.some(yoy => yoy.nameKey === c.player.nameKey)
+    );
+    
+    // YOY keepers consume rounds 1, 2, 3...
+    if (yoyKeepers.length > 0 && round <= yoyKeepers.length) {
+      return true;
+    }
+    
+    // Non-YOY keepers consume their specified rounds
+    return nonYoyKeepers.some(c => c.round === round);
+  };
 
   // Filter players based on search and filters
   const getFilteredPlayers = () => {
@@ -794,94 +831,137 @@ export default function KeeperSimulator(){
           </div>
         </div>
 
-        {/* 10-Team Draft Board */}
+        {/* Full 22-Round Snake Draft Board */}
         {showDraftBoard && dataLoaded && (
           <div className="p-4 bg-white rounded-2xl shadow mb-6">
-            <h2 className="font-semibold mb-4">🏈 10-Team Draft Board</h2>
-            <div className="grid grid-cols-10 gap-2 mb-4">
-              {Array.from({length: 10}, (_, i) => i + 1).map(teamSlot => (
-                <div key={teamSlot} className={`border-2 rounded-lg p-3 ${teamSlot === yourSlot ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}`}>
-                  <div className="text-center font-medium text-sm mb-2">
-                    Team {teamSlot}
-                    {teamSlot === yourSlot && <span className="text-blue-600 block text-xs">YOU</span>}
-                  </div>
-                  
-                  {/* Team's Keepers */}
-                  <div className="space-y-1">
-                    {teamSlot === yourSlot ? (
-                      // Your team shows selected candidates
-                      selectedCandidates.map(({player, round}) => (
-                        <div key={player.nameKey} className="bg-blue-100 p-1 rounded text-xs">
-                          <div className="font-medium">{player.name}</div>
-                          <div className="text-gray-600">{player.pos} | R{round}</div>
-                        </div>
-                      ))
-                    ) : (
-                      // Other teams show assigned keepers
-                      (teamKeepers[teamSlot] || []).map(player => (
-                        <div key={player.nameKey} className="bg-gray-100 p-1 rounded text-xs">
-                          <div className="font-medium">{player.name}</div>
-                          <div className="text-gray-600">{player.pos}</div>
-                        </div>
-                      ))
-                    )}
-                    
-                    {/* Add Keeper Button for Other Teams */}
-                    {teamSlot !== yourSlot && (
-                      <div className="mt-2">
-                        <select 
-                          value=""
-                          onChange={(e) => {
-                            if (!e.target.value) return;
-                            const player = players?.find(p => p.nameKey === e.target.value);
-                            if (player) {
-                              setTeamKeepers(prev => ({
-                                ...prev,
-                                [teamSlot]: [...(prev[teamSlot] || []), player]
-                              }));
-                              // Also add to selectedLeagueKeepers to remove from pool
-                              setSelectedLeagueKeepers(prev => 
-                                prev.some(p => p.nameKey === player.nameKey) ? prev : [...prev, player]
-                              );
-                            }
-                            e.target.value = "";
-                          }}
-                          className="w-full text-xs border rounded p-1"
-                        >
-                          <option value="">Add keeper...</option>
-                          {getFilteredPlayers().slice(0, 20).map(player => (
-                            <option key={player.nameKey} value={player.nameKey}>
-                              {player.name} ({player.pos})
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
-                  </div>
-                  
-                  {/* Clear Team Button */}
-                  {teamSlot !== yourSlot && teamKeepers[teamSlot]?.length > 0 && (
-                    <button 
-                      onClick={() => {
-                        const teamPlayers = teamKeepers[teamSlot] || [];
-                        setTeamKeepers(prev => ({...prev, [teamSlot]: []}));
-                        // Remove from selectedLeagueKeepers
-                        setSelectedLeagueKeepers(prev => 
-                          prev.filter(p => !teamPlayers.some(tp => tp.nameKey === p.nameKey))
-                        );
-                      }}
-                      className="mt-2 w-full text-xs bg-red-100 hover:bg-red-200 rounded p-1"
-                    >
-                      Clear
-                    </button>
-                  )}
+            <h2 className="font-semibold mb-4">🏈 10-Team × 22-Round Snake Draft Board</h2>
+            
+            {/* Team Headers */}
+            <div className="grid grid-cols-11 gap-1 mb-2">
+              <div className="text-xs font-medium text-center py-2">Round</div>
+              {Array.from({length: 10}, (_, i) => i + 1).map(team => (
+                <div 
+                  key={team} 
+                  className={`text-xs font-medium text-center py-2 rounded ${
+                    team === yourSlot ? 'bg-blue-500 text-white' : 'bg-gray-100'
+                  }`}
+                >
+                  Team {team}
+                  {team === yourSlot && <div className="text-[10px]">YOU</div>}
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-500">
-              Your team (Team {yourSlot}) shows your keeper candidates. 
-              Use dropdowns to assign keepers to other teams - they&apos;ll be excluded from the draft pool.
-            </p>
+
+            {/* Draft Board Grid */}
+            <div className="max-h-96 overflow-y-auto border rounded-lg">
+              {Array.from({length: rounds}, (_, roundIndex) => {
+                const round = roundIndex + 1;
+                return (
+                  <div key={round} className="grid grid-cols-11 gap-1 border-b border-gray-200">
+                    {/* Round Number */}
+                    <div className="text-xs font-medium text-center py-3 bg-gray-50 border-r">
+                      R{round}
+                    </div>
+                    
+                    {/* Draft Picks for this round */}
+                    {Array.from({length: 10}, (_, pickIndex) => {
+                      const pick = pickIndex + 1;
+                      const team = getTeamForPick(round, pick);
+                      const isYours = team === yourSlot;
+                      const pickKey = `${round}-${pick}`;
+                      const draftedPlayer = draftPicks[pickKey];
+                      const isKeeper = isKeeperSlot(round, team);
+                      
+                      // Get keeper for this slot
+                      let keeperPlayer: Player | null = null;
+                      if (isYours && isKeeper) {
+                        // Your keeper
+                        const yoyKeepers = selectedYOYKeepers.filter(p => 
+                          selectedCandidates.some(c => c.player.nameKey === p.nameKey)
+                        );
+                        const nonYoyKeepers = selectedCandidates.filter(c => 
+                          !selectedYOYKeepers.some(yoy => yoy.nameKey === c.player.nameKey)
+                        );
+                        
+                        if (round <= yoyKeepers.length) {
+                          keeperPlayer = yoyKeepers[round - 1];
+                        } else {
+                          keeperPlayer = nonYoyKeepers.find(c => c.round === round)?.player || null;
+                        }
+                      }
+                      
+                      return (
+                        <div 
+                          key={`${round}-${pick}`}
+                          className={`min-h-[40px] p-1 border text-xs ${
+                            isYours 
+                              ? 'bg-blue-50 border-blue-300' 
+                              : 'bg-white border-gray-200'
+                          } ${isKeeper ? 'ring-2 ring-yellow-400' : ''}`}
+                        >
+                          {/* Pick Number */}
+                          <div className="text-[10px] text-gray-400 mb-1">
+                            {((round - 1) * teams) + (round % 2 === 1 ? pick : teams - pick + 1)}
+                          </div>
+                          
+                          {/* Player or Keeper */}
+                          {keeperPlayer ? (
+                            <div className="bg-yellow-100 p-1 rounded">
+                              <div className="font-medium text-[11px] leading-tight">
+                                {keeperPlayer.name}
+                              </div>
+                              <div className="text-[10px] text-gray-600">
+                                {keeperPlayer.pos} | KEEPER
+                              </div>
+                            </div>
+                          ) : draftedPlayer ? (
+                            <div className="bg-gray-100 p-1 rounded">
+                              <div className="font-medium text-[11px] leading-tight">
+                                {draftedPlayer.name}
+                              </div>
+                              <div className="text-[10px] text-gray-600">
+                                {draftedPlayer.pos} | {draftedPlayer.adj.toFixed(0)}
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="text-center text-gray-400 py-2">
+                              {isKeeper ? (
+                                <div className="text-[10px]">KEEPER</div>
+                              ) : (
+                                <button
+                                  onClick={() => {
+                                    // Show player selection modal or dropdown
+                                    const playerName = prompt(`Select player for Round ${round}, Pick ${pick} (Team ${team})`);
+                                    if (playerName) {
+                                      const player = players?.find(p => 
+                                        p.name.toLowerCase().includes(playerName.toLowerCase())
+                                      );
+                                      if (player) {
+                                        setDraftPicks(prev => ({...prev, [pickKey]: player}));
+                                      }
+                                    }
+                                  }}
+                                  className="text-[10px] hover:bg-gray-100 p-1 rounded"
+                                >
+                                  +
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </div>
+            
+            <div className="mt-4 text-xs text-gray-500 space-y-1">
+              <div>📍 Your team (Team {yourSlot}) picks are highlighted in blue</div>
+              <div>⭐ Yellow rings indicate keeper slots</div>
+              <div>🐍 Snake draft: odd rounds go 1→10, even rounds go 10→1</div>
+              <div>Click + to manually assign players to draft slots</div>
+            </div>
           </div>
         )}
 
